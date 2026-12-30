@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101933">
-<title>الآية دي نبوّة عن إيه؟ | نبوّات المزامير</title>
+<title>الآية دي نبوّة عن إيه؟ | مزامير الغروب والنوم</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffda90;--ink:#17203e;--line:#ffffff38;--naskh:"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif}
@@ -96,7 +96,7 @@ main{margin-top:22px}.status{margin:0 2px 13px;font-size:14px;gap:12px}.points{g
 blockquote{font-size:28px;line-height:1.65;margin:12px auto 7px}blockquote.long{font-size:24px}
 h1{font-size:22px;margin:22px auto 14px}
 .choices{grid-template-columns:1fr;gap:10px}.choice{font-size:16px;min-height:60px;padding:10px 14px;gap:12px;border-radius:15px}.letter{width:35px;height:35px;font-size:18px}
-.panel,#feedback{padding:19px}.panel p,#explanation,details{font-size:16px}.row .action{width:100%}footer{margin-top:18px}.shade{background:linear-gradient(transparent 22%,#0c142d26 41%,#0c142d9c 75%,#0c142d45)}
+.panel,#feedback{padding:19px}.panel p,#explanation,details{font-size:16px}.row .action{width:100%}footer{margin-top:18px;text-align:center;font-size:13px;gap:6px}.shade{background:linear-gradient(transparent 22%,#0c142d26 41%,#0c142d9c 75%,#0c142d45)}
 }
 @media(max-width:366px){.brand{font-size:19px}.brand svg{width:29px}.pill:not(.round) svg{display:none}.status{font-size:13px}main{margin-top:13px}.choice{font-size:15px}.paper{padding:22px 18px 14px}blockquote{font-size:25px}}
 @media(prefers-reduced-motion:no-preference){.enter{animation:appear .27s ease-out}@keyframes appear{from{opacity:.25;transform:translateY(7px)}}}
@@ -155,8 +155,8 @@ h1{font-size:22px;margin:22px auto 14px}
 <div id="help" hidden>
 <p>اقرأ الآية واختار إجابة واحدة من الأربعة. كل إجابة صح بنقطة، ومفيش وقت محدّد.</p>
 <p>بعد اختيارك هتشوف الإجابة الصح والشاهد من العهد الجديد. اضغط «السؤال التالي» لما تخلص قراءة. في الآخر تقدر تعيد الأسئلة اللي غلطت فيها.</p>
-<p>من «اختيار الجولة» تقدر تلعب جولة سريعة أو تختار مزامير الغروب أو النوم أو كل الأسئلة.</p>
-<small>النصوص بترجمة فان دايك وترقيم الكتاب المقدس. رقم المزمور في الأجبية بيظهر في جولات الصلاة. بعض الآيات اقتبسها العهد الجديد، وبعضها إشارات أو تأملات رمزية بحسب القراءة المسيحية. نوع الربط بيظهر مع الإجابة.</small>
+<p>كل الآيات من مزامير صلاتَي الغروب والنوم في الأجبية. من «اختيار الجولة» تقدر تختار صلاة واحدة، أو تلعب الصلاتين مع بعض، أو تجرّب ١٠ أسئلة عشوائية من الصلاتين.</p>
+<small>النصوص بترجمة فان دايك وترقيم الكتاب المقدس. اسم الصلاة ورقم المزمور في الأجبية بيظهروا تحت الاختيارات. بعض الآيات اقتبسها العهد الجديد، وبعضها إشارات أو تأملات رمزية بحسب القراءة المسيحية. نوع الربط بيظهر مع الإجابة.</small>
 </div>
 </div>
 </div>
@@ -164,18 +164,6 @@ h1{font-size:22px;margin:22px auto 14px}
 "use strict";
 // The first choice in each record is correct. Shuffle a copy for each question.
 const bank=[
-  {"ps":"22:18","verse":"يقسمون ثيابي بينهم، وعلى لباسي يقترعون.","kind":"اقتباس مباشر","ref":"يوحنا ١٩: ٢٣–٢٤","why":"قسّم الجنود ثياب يسوع بينهم، وألقوا قرعة على القميص حتى لا يشقّوه. وذكر يوحنا كلمات المزمور هنا.","answers":["اقتراع الجنود على قميص المسيح","إنكار بطرس للمسيح","غسل أرجل التلاميذ","وضع إكليل الشوك"]},
-  {"ps":"16:10","verse":"لأنك لن تترك نفسي في الهاوية. لن تدع تقيّك يرى فسادًا.","kind":"اقتباس مباشر","ref":"أعمال الرسل ٢: ٢٥–٣٢","why":"شرح بطرس يوم الخمسين أن داود تكلّم عن قيامة المسيح، وأن جسده لم يرَ فسادًا.","answers":["قيامة المسيح من الأموات","تجلّي المسيح على الجبل","معمودية المسيح في الأردن","دخوله أورشليم"]},
-  {"ps":"41:9","verse":"أيضًا رجل سلامتي، الذي وثقت به، آكل خبزي، رفع عليَّ عقبه.","kind":"اقتباس مباشر","ref":"يوحنا ١٣: ١٨، ٢١–٢٦","why":"ذكر يسوع كلمات المزمور وهو يتكلم عن التلميذ الذي سيسلّمه، ثم أعطى اللقمة ليهوذا.","answers":["خيانة يهوذا للمسيح","شكّ توما في القيامة","دعوة متى العشّار","نوم التلاميذ في البستان"]},
-  {"ps":"69:9","verse":"لأن غيرة بيتك أكلتني، وتعييرات معيّريك وقعت عليَّ.","kind":"اقتباس مباشر","ref":"يوحنا ٢: ١٣–١٧","why":"تذكّر التلاميذ أول الآية عندما أخرج يسوع الباعة من الهيكل ورفض أن يصير بيت أبيه بيت تجارة.","answers":["تطهير المسيح للهيكل","شفاء المفلوج في البيت","زيارة المسيح لزكّا","التعليم من السفينة"]},
-  {"ps":"22:1","verse":"إلهي، إلهي، لماذا تركتني، بعيدًا عن خلاصي، عن كلام زفيري؟","kind":"اقتباس مباشر","ref":"متى ٢٧: ٤٦","why":"نحو الساعة التاسعة صرخ يسوع بصوت عظيم وهو على الصليب، مستخدمًا الكلمات التي يبدأ بها هذا المزمور.","answers":["صرخة المسيح على الصليب","صلاة المسيح في البستان","مناداة لعازر من القبر","صلاة المسيح قبل اختيار الرسل"]},
-  {"ps":"110:4","verse":"أقسم الرب ولن يندم. أنت كاهن إلى الأبد على رتبة ملكي صادق.","kind":"اقتباس مباشر","ref":"عبرانيين ٧: ١٧، ٢٣–٢٥","why":"تشرح الرسالة أن المسيح له كهنوت دائم لأنه حيّ في كل حين، ويشفع في الذين يتقدّمون به إلى الله.","answers":["كهنوت المسيح الأبدي","ولادة المسيح في بيت لحم","صوم المسيح أربعين يومًا","صعود المسيح إلى السماء"]},
-  {"ps":"78:2","verse":"أفتح بمثل فمي. أذيع ألغازًا منذ القدم.","kind":"اقتباس مباشر","ref":"متى ١٣: ٣٤–٣٥","why":"ربط متى هذه الآية بطريقة تعليم يسوع للجموع. فقد كلّمهم بأمثال، مثل حبّة الخردل والخميرة.","answers":["تعليم المسيح بالأمثال","إرسال التلاميذ للكرازة","قراءة سفر إشعياء في المجمع","إعطاء الوصية بالمحبة"]},
-  {"ps":"69:21","verse":"ويجعلون في طعامي علقمًا، وفي عطشي يسقونني خلًّا.","kind":"إشارة مسيانية","ref":"يوحنا ١٩: ٢٨–٣٠","why":"قال يسوع على الصليب «أنا عطشان»، فرفعوا إلى فمه إسفنجة مملوءة خلًّا.","answers":["تقديم الخلّ للمسيح على الصليب","تحويل الماء إلى خمر","طلب الماء من السامرية","تأسيس سرّ الإفخارستيا"]},
-  {"ps":"110:1","verse":"قال الرب لربي، اجلس عن يميني حتى أضع أعداءك موطئًا لقدميك.","kind":"اقتباس مباشر","ref":"أعمال الرسل ٢: ٣٢–٣٦","why":"استشهد بطرس بكلام داود ليشرح كيف أقام الله يسوع ورفعه إلى يمينه.","answers":["جلوس المسيح عن يمين الآب","نزول الروح في المعمودية","ميلاد المسيح من العذراء","هرب العائلة إلى مصر"]},
-  {"ps":"8:2","verse":"من أفواه الأطفال والرضّع أسّست حمدًا بسبب أضدادك، لتسكيت عدوّ ومنتقم.","kind":"اقتباس مباشر","ref":"متى ٢١: ١٥–١٦","why":"هتف الأولاد في الهيكل «أوصنّا لابن داود». فردّ يسوع على المعترضين بكلمات هذا المزمور.","answers":["تسبيح الأولاد للمسيح في الهيكل","زيارة الرعاة للمذود","تقديم الطفل يسوع في الهيكل","شفاء ابنة يايرس"]},
-  {"ps":"22:8","verse":"اتّكل على الرب فلينجّه، لينقذه لأنه سُرَّ به.","kind":"إشارة مسيانية","ref":"متى ٢٧: ٤١–٤٣","why":"ردّد رؤساء الكهنة والكتبة والشيوخ هذا المعنى ساخرين من يسوع، وطالبوا أن ينقذه الله من الصليب.","answers":["سخرية الرؤساء من المسيح المصلوب","محاولة هيرودس قتل الطفل يسوع","تجربة المسيح في البرية","رفض أهل السامرة استقباله"]},
-  {"ps":"34:20","verse":"يحفظ جميع عظامه. واحد منها لا ينكسر.","kind":"إشارة مسيانية","ref":"يوحنا ١٩: ٣٢–٣٦","why":"عندما رأى الجنود أن يسوع قد مات، لم يكسروا ساقيه. وترتبط الصورة أيضًا بخروف الفصح في خروج ١٢: ٤٦.","answers":["عدم كسر ساقي المسيح","طعن جنب المسيح بالحربة","دفن المسيح في قبر جديد","دحرجة الحجر عن القبر"]},
   {"ps":"117:1","verse":"سبحوا الرب يا كل الأمم. حمدوه يا كل الشعوب.","kind":"اقتباس مباشر","ref":"رومية ١٥: ١١","why":"يقتبس بولس الرسول هذه الآية في حديثه عن تمجيد الأمم لله بسبب رحمته في المسيح، ودعوة الشعوب جميعًا إلى التسبيح.","prayer":"الغروب","ag":116,"answers":["تمجيد الأمم لله من أجل رحمته","دعوة الصيادين الأربعة","ترنيم الملائكة عند الميلاد","عظة المسيح على الجبل"]},
   {"ps":"118:17","verse":"لا أموت بل أحيا وأحدث بأعمال الرب.","kind":"إشارة رمزية","ref":"رومية ٦: ٩","why":"تستعمل القراءة المسيحية عبارة الحياة والغلبة على الموت في تأمل القيامة؛ لا يقتبس العهد الجديد هذه الآية كنبوءة مباشرة.","prayer":"الغروب","ag":117,"answers":["انتصار المسيح على الموت","خضوع الرياح لأمر المسيح","شفاء عبد قائد المئة","ظهور النجم للمجوس"]},
   {"ps":"118:22–23","verse":"الحجر الذي رفضه البناؤون قد صار رأس الزاوية. من قبل الرب كان هذا، وهو عجيب في أعيننا.","kind":"اقتباس مباشر","ref":"متى ٢١: ٤٢؛ أعمال ٤: ١١","why":"طبق السيد المسيح صورة الحجر المرفوض على نفسه، وهو الذي صار حجر الزاوية.","prayer":"الغروب","ag":117,"answers":["رفض المسيح الذي صار حجر الزاوية","بناء الهيكل في أورشليم","إقامة لعازر من القبر","تغيير اسم سمعان إلى بطرس"]},
@@ -208,17 +196,16 @@ function el(tag,txt,cls){
  return node;
 }
 const modes=[
- {title:'جولة سريعة',pool:bank.filter(q=>q.kind!=='إشارة رمزية'),size:10},
+ {title:'جولة سريعة',pool:bank,size:10},
  {title:'صلاة الغروب',pool:bank.filter(q=>q.prayer==='الغروب')},
  {title:'صلاة النوم',pool:bank.filter(q=>q.prayer==='النوم')},
- {title:'كل الأسئلة',pool:bank}
+ {title:'الغروب والنوم معًا',pool:bank}
 ];
 let mode=0,questions=[],log=[],score=0,answered=false,reviewing=false,lastFocus;
 function start(id,missed,initial){
  mode=id;reviewing=!!missed;
  const m=modes[id];
- let a=mix(missed||m.pool);
- if(initial) a=[bank[0]].concat(a.filter(q=>q!==bank[0]));
+ const a=mix(missed||m.pool);
  questions=!missed&&m.size?a.slice(0,m.size):a;
  log=[];score=0;
  $('results').hidden=true;$('game').hidden=false;
@@ -230,13 +217,14 @@ function statusLine(i){
  $('track').textContent='';
  questions.forEach((q,k)=>$('track').appendChild(el('span',null,log[k]?(log[k].ok?'good':'bad'):k===i?'now':'')));
 }
+function prayerRef(q){return 'صلاة '+q.prayer+' · مزمور '+number(q.ag)+' في الأجبية'}
 function ref(q){return 'مزمور '+number(q.ps)}
 function showQuestion(initial){
  answered=false;
  const i=log.length,q=questions[i];
  $('feedback').hidden=true;$('caption').hidden=false;
  statusLine(i);
- $('caption').querySelector('span').textContent=reviewing?'مراجعة الأخطاء':modes[mode].title+((mode===1||mode===2)?' · مزمور '+number(q.ag)+' في الأجبية':'');
+ $('caption').querySelector('span').textContent=(reviewing?'مراجعة الأخطاء · ':mode===0?'جولة سريعة · ':'')+prayerRef(q);
  $('psalm').textContent=ref(q);
  $('verse').textContent='«'+q.verse.replace(/\.$/,'')+'»';
  $('verse').className=q.verse.length>62?'long':'';
@@ -294,6 +282,7 @@ function finish(){
  log.forEach(({q,answer,ok},i)=>{
   const d=el('details');
   d.appendChild(el('summary',number(i+1)+' · '+ref(q)+(ok?' — صح':' — محتاجة مراجعة')));
+  d.appendChild(el('small',prayerRef(q)));
   d.appendChild(el('p','«'+q.verse+'»','reviewVerse'));
   if(!ok)d.appendChild(el('p','اختيارك كان '+answer,'err'));
   d.appendChild(el('strong','الإجابة الصحيحة هي '+q.answers[0]));
