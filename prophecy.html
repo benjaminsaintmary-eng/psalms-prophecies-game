@@ -1,0 +1,455 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101933">
+<title>الآية دي نبوّة عن إيه؟ | نبوّات المزامير</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda90;--ink:#17203e;--line:#ffffff38;--naskh:"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif}
+body{margin:0;background:#0c142d;color:#fff9ec;font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.6}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ffdc81;outline-offset:4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+#sky,.shade{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.shade{z-index:-1;background:radial-gradient(ellipse 47% 58% at 50% 68%,#101733cc 1%,#10173370 68%,transparent 100%)}
+header,.brand,.actions,.pill,.status,.points,.ornament,.feedbackHead,.row,.action,footer,.close,.emblem{display:flex;align-items:center}
+header{max-width:1220px;width:92%;margin:0 auto;padding:26px 0 18px;justify-content:space-between}
+.brand{gap:12px;font-family:var(--naskh);font-size:30px;font-weight:700;line-height:1.25}
+.brand svg{width:46px;height:46px;color:var(--gold)}
+.actions{gap:10px}
+.pill,.close{border:1px solid #f5d89e55;background:#141e40b8;justify-content:center;height:44px;border-radius:14px;gap:10px;padding:0 16px;font-size:15px;font-weight:600}
+.pill svg,.close svg{color:var(--gold);width:21px}
+.round,.close{width:44px;padding:0}
+.pill:hover,.close:hover{background:#2b3860;border-color:var(--gold)}
+main{max-width:800px;width:92%;margin:clamp(18px,5vh,80px) auto 26px}
+.status{justify-content:space-between;gap:22px;margin:0 5px 19px;font-weight:600;font-size:17px;text-shadow:0 1px 5px #0b1431}
+.points{color:var(--gold);gap:8px}
+#track{display:flex;gap:5px;flex:1}
+#track span{background:#ffffff32;flex:1;height:6px;border-radius:5px}
+#track .now{background:#fada8e;box-shadow:0 0 9px #ffcf7159}
+#track .good{background:#71e4b5}
+#track .bad{background:#ff9991}
+.paper{position:relative;text-align:center;color:var(--ink);border-radius:24px;padding:31px 52px 26px;box-shadow:0 14px 34px #080f2938,0 2px 0 #c69854,inset 0 0 30px #d198423b;background:radial-gradient(ellipse at 50% 40%,#fffcf1 20%,#fff3d8 90%);isolation:isolate}
+.paper:before{content:"";position:absolute;inset:10px;border:1px solid #bb8a4269;border-radius:16px;z-index:-1}
+.corner{position:absolute;top:9px;right:9px;width:48px;height:48px;stroke:#b3843d;stroke-width:1.3;color:#b3843d}
+.corner:nth-child(2){right:auto;left:9px;transform:scaleX(-1)}
+.corner:nth-child(3){top:auto;bottom:9px;transform:scaleY(-1)}
+.corner:nth-child(4){top:auto;bottom:9px;right:auto;left:9px;transform:scale(-1)}
+.ornament{gap:14px;justify-content:center;font-size:18px;color:#87551d;font-weight:700}
+.ornament:before,.ornament:after{content:"";width:62px;height:1px;background:linear-gradient(90deg,transparent,#b98532)}
+.ornament:before{transform:scaleX(-1)}
+blockquote{margin:13px auto 10px;font:700 36px/1.75 var(--naskh);text-wrap:balance}
+blockquote.long{font-size:31px}
+.flower{width:102px;height:20px;color:#b17c31;stroke-width:1.2}
+h1,h2,p{margin:0}
+h1{font-size:27px;line-height:1.55;margin:28px 0 19px;text-align:center;text-shadow:0 2px 6px #090d29,0 0 25px #090d29}
+h1:focus,h2:focus,blockquote:focus{outline:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{position:relative;text-align:right;display:flex;align-items:center;gap:14px;padding:14px 17px;border-radius:17px;font-size:18px;line-height:1.65;min-height:78px;font-weight:600;background:linear-gradient(120deg,#1b284c,#25355b);border:1px solid #7886a4;box-shadow:0 5px 13px #080f2959;transition:background .18s,border-color .18s,transform .18s}
+.letter{flex:none;width:40px;height:40px;display:grid;place-items:center;background:#141f3d;border:1px solid #dcb57587;color:var(--gold);border-radius:50%;font-size:20px}
+@media(hover:hover){.choice:enabled:hover{border-color:var(--gold);background:#334368;transform:translateY(-2px)}.action:hover{filter:brightness(1.08)}}
+.choice:enabled:active,.action:active{transform:scale(.98)}
+.choice.right{background:#105042;border-color:#81f4c6}
+.choice.wrong{background:#702e43;border-color:#ffacaa}
+.right .letter{background:#a0f5cc;color:#13483c}
+.wrong .letter{background:#ffbdb7;color:#721c35}
+.choice:disabled:not(.right):not(.wrong){color:#c8cee0;background:#1c2745;border-color:#505e7d}
+footer{margin:23px auto 0;justify-content:center;gap:12px;font-size:14px;color:#ecdfca;text-shadow:0 2px 5px #050c20}
+footer svg{color:var(--gold);width:17px}
+#feedback,.panel{background:linear-gradient(125deg,#202f53,#141e3b);border:1px solid #f1d9ae69;border-radius:22px;box-shadow:0 15px 44px #080b2170;padding:23px 27px;margin-top:22px}
+.feedbackHead,.row{justify-content:space-between;gap:13px;flex-wrap:wrap}
+#verdict{font-size:21px;color:#94efc6}
+#verdict.miss{color:#ffc5b8}
+#kind,.gold{color:var(--gold)}
+#correct{font-weight:700;margin:7px 0}
+#explanation,.panel p,details{line-height:1.9;font-size:17px;color:#e2e7f5}
+.row{margin-top:15px}
+.action{border-radius:13px;color:#17203e;background:linear-gradient(120deg,#ffdf9d,#efba65);font-weight:bold;padding:12px 23px;justify-content:center;gap:14px;min-height:50px}
+.action.alt{background:#314063;color:white;border:1px solid #8390ae}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:15px;background:#060c21ce;z-index:2;overflow:auto}
+.panel{width:100%;max-width:525px;margin:auto;padding:28px}
+.panel .row:first-child{margin-top:0}
+.panel p{margin:12px 0}
+.mode{margin:10px 0 0;border-radius:13px;border:1px solid #a6b2d258;background:#293858;display:flex;width:100%;padding:15px 18px;justify-content:space-between;font-weight:600}
+.mode:hover,.mode.selected{border-color:var(--gold);background:#354563}
+.mode span{color:var(--gold)}
+.panel small{font-size:14px;color:#bac7dd;display:block;line-height:1.8;margin-top:14px}
+#results{max-width:680px;text-align:center}
+.emblem{margin:auto;color:var(--gold);justify-content:center}
+.emblem svg{width:55px;height:55px;stroke-width:1.2}
+#total{font-size:35px;font-weight:700;color:var(--gold);margin:8px auto}
+#resultButtons{justify-content:center;margin:18px auto;display:flex;gap:12px;flex-wrap:wrap}
+details{text-align:right;border-top:1px solid #ffffff32;padding:12px 0}
+summary{cursor:pointer;color:#fbda97}
+details .reviewVerse{font:24px/1.8 var(--naskh);color:white}
+details .err{color:#ffb8b0}
+@media(max-height:795px) and (min-width:701px){header{padding-top:16px}main{margin-top:13px}.paper{padding-block:23px}h1{margin:22px 0 15px}.choice{min-height:70px}footer{margin-top:18px}}
+@media(max-width:700px){
+header{padding:16px 0 10px}.brand{gap:7px;font-size:23px}.brand svg{width:34px;height:36px}.actions{gap:6px}.pill{font-size:13px;gap:6px;padding:0 10px;height:38px;border-radius:12px}.round{width:38px;padding:0}.pill svg{width:18px}
+main{margin-top:22px}.status{margin:0 2px 13px;font-size:14px;gap:12px}.points{gap:5px}.points svg{width:20px}#track{gap:3px}#track span{height:5px}
+.paper{padding:24px 22px 19px;border-radius:20px}.corner{width:34px;height:34px}.ornament{font-size:15px;gap:9px}.ornament:before,.ornament:after{width:34px}
+blockquote{font-size:28px;line-height:1.65;margin:12px auto 7px}blockquote.long{font-size:24px}
+h1{font-size:22px;margin:22px auto 14px}
+.choices{grid-template-columns:1fr;gap:10px}.choice{font-size:16px;min-height:60px;padding:10px 14px;gap:12px;border-radius:15px}.letter{width:35px;height:35px;font-size:18px}
+.panel,#feedback{padding:19px}.panel p,#explanation,details{font-size:16px}.row .action{width:100%}footer{margin-top:18px}.shade{background:linear-gradient(transparent 22%,#0c142d26 41%,#0c142d9c 75%,#0c142d45)}
+}
+@media(max-width:366px){.brand{font-size:19px}.brand svg{width:29px}.pill:not(.round) svg{display:none}.status{font-size:13px}main{margin-top:13px}.choice{font-size:15px}.paper{padding:22px 18px 14px}blockquote{font-size:25px}}
+@media(prefers-reduced-motion:no-preference){.enter{animation:appear .27s ease-out}@keyframes appear{from{opacity:.25;transform:translateY(7px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="book" viewBox="0 0 48 48"><path d="M24 20Q15 14 6 16v22q10-1 18 4 8-5 18-4V16q-9-2-18 4v22M2 20v22q12-1 22 3 10-4 22-3V20M24 15V2m-5 5h10M15 11l-3-4m21 4 3-4"/><path d="M11 23l8 2m-8 4 8 2m18-8-8 2m8 4-8 2" opacity=".65"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 16v3m-4 2h8m-6-2h4"/></symbol>
+<symbol id="trim" viewBox="0 0 48 48"><path d="M0 1h32q15 0 15 15v32M4 5h23q16 0 16 16v23M14 1q0 13 12 13t8 10q0 10 13 10M19 21q7-1 8 8-8 0-8-8Z"/><path fill="currentColor" d="m34 9 4 4-4 4-4-4z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 23 12Q13 13 12 24Q11 13 1 12Q11 11 12 0"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<canvas id="sky" aria-hidden="true"></canvas><div class="shade"></div>
+<header>
+<div class="brand"><svg aria-hidden="true"><use href="#book"/></svg>نبوّات المزامير</div>
+<div class="actions">
+<button id="change" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5M2 17l10 5 10-5"/></svg>اختيار الجولة</button>
+<button class="pill round" id="info" aria-label="طريقة اللعب" title="طريقة اللعب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15.5 9a3.5 3.5 0 1 0-6.4 2c1 1.5 2.9 1 2.9 3m0 3h.01"/></svg></button>
+</div>
+</header>
+<main>
+<section id="game">
+<div class="status"><span id="counter"></span><div id="track" aria-hidden="true"></div><div class="points"><svg aria-hidden="true"><use href="#cup"/></svg><span id="score"></span></div></div>
+<div id="stage">
+<article class="paper">
+<svg class="corner" aria-hidden="true"><use href="#trim"/></svg><svg class="corner" aria-hidden="true"><use href="#trim"/></svg><svg class="corner" aria-hidden="true"><use href="#trim"/></svg><svg class="corner" aria-hidden="true"><use href="#trim"/></svg>
+<div class="ornament"><span id="psalm"></span></div>
+<blockquote id="verse" tabindex="-1"></blockquote>
+<svg class="flower" viewBox="0 0 102 20" aria-hidden="true"><path d="M1 10h30m40 0h30M30 10q5-7 12 0-7 7-12 0m42 0q-5-7-12 0 7 7 12 0"/><path fill="currentColor" d="m51 1 6 9-6 9-6-9Z"/></svg>
+</article>
+<h1 id="prompt">الآية دي نبوّة عن إيه؟</h1>
+<div class="choices" id="choices" role="group" aria-labelledby="prompt"></div>
+</div>
+<section id="feedback" hidden aria-live="polite">
+<div class="feedbackHead"><h2 id="verdict" tabindex="-1"></h2><span id="kind"></span></div>
+<p id="correct"></p><p id="explanation"></p>
+<div class="row"><strong class="gold" id="reference"></strong><button id="next" class="action"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
+</section>
+<footer id="caption"><svg aria-hidden="true"><use href="#star"/></svg><span></span><svg aria-hidden="true"><use href="#star"/></svg></footer>
+</section>
+<section id="results" class="panel" hidden>
+<div class="emblem"><svg aria-hidden="true"><use href="#cup"/></svg></div>
+<h2 tabindex="-1" id="message"></h2><p id="total"></p>
+<div id="resultButtons"><button class="action" id="again">العب تاني</button><button class="action alt" id="retry">راجع الغلط</button></div>
+<h3>مراجعة الإجابات</h3><div id="reviews"></div>
+</section>
+<noscript>شغّل جافاسكريبت في المتصفح عشان تبدأ المسابقة.</noscript>
+</main>
+<div id="overlay" class="overlay" hidden>
+<div role="dialog" class="panel" aria-modal="true" aria-labelledby="dialogTitle">
+<div class="row"><h2 id="dialogTitle"></h2><button class="close" id="close" aria-label="إغلاق"><svg><use href="#x"/></svg></button></div>
+<div id="modes" hidden><div id="modeList"></div><small id="restartNote"></small></div>
+<div id="help" hidden>
+<p>اقرأ الآية واختار إجابة واحدة من الأربعة. كل إجابة صح بنقطة، ومفيش وقت محدّد.</p>
+<p>بعد اختيارك هتشوف الإجابة الصح والشاهد من العهد الجديد. اضغط «السؤال التالي» لما تخلص قراءة. في الآخر تقدر تعيد الأسئلة اللي غلطت فيها.</p>
+<p>من «اختيار الجولة» تقدر تلعب جولة سريعة أو تختار مزامير الغروب أو النوم أو كل الأسئلة.</p>
+<small>النصوص بترجمة فان دايك وترقيم الكتاب المقدس. رقم المزمور في الأجبية بيظهر في جولات الصلاة. بعض الآيات اقتبسها العهد الجديد، وبعضها إشارات أو تأملات رمزية بحسب القراءة المسيحية. نوع الربط بيظهر مع الإجابة.</small>
+</div>
+</div>
+</div>
+<script>
+"use strict";
+// The first choice in each record is correct. Shuffle a copy for each question.
+const bank=[
+  {"ps":"22:18","verse":"يقسمون ثيابي بينهم، وعلى لباسي يقترعون.","kind":"اقتباس مباشر","ref":"يوحنا ١٩: ٢٣–٢٤","why":"قسّم الجنود ثياب يسوع بينهم، وألقوا قرعة على القميص حتى لا يشقّوه. وذكر يوحنا كلمات المزمور هنا.","answers":["اقتراع الجنود على قميص المسيح","إنكار بطرس للمسيح","غسل أرجل التلاميذ","وضع إكليل الشوك"]},
+  {"ps":"16:10","verse":"لأنك لن تترك نفسي في الهاوية. لن تدع تقيّك يرى فسادًا.","kind":"اقتباس مباشر","ref":"أعمال الرسل ٢: ٢٥–٣٢","why":"شرح بطرس يوم الخمسين أن داود تكلّم عن قيامة المسيح، وأن جسده لم يرَ فسادًا.","answers":["قيامة المسيح من الأموات","تجلّي المسيح على الجبل","معمودية المسيح في الأردن","دخوله أورشليم"]},
+  {"ps":"41:9","verse":"أيضًا رجل سلامتي، الذي وثقت به، آكل خبزي، رفع عليَّ عقبه.","kind":"اقتباس مباشر","ref":"يوحنا ١٣: ١٨، ٢١–٢٦","why":"ذكر يسوع كلمات المزمور وهو يتكلم عن التلميذ الذي سيسلّمه، ثم أعطى اللقمة ليهوذا.","answers":["خيانة يهوذا للمسيح","شكّ توما في القيامة","دعوة متى العشّار","نوم التلاميذ في البستان"]},
+  {"ps":"69:9","verse":"لأن غيرة بيتك أكلتني، وتعييرات معيّريك وقعت عليَّ.","kind":"اقتباس مباشر","ref":"يوحنا ٢: ١٣–١٧","why":"تذكّر التلاميذ أول الآية عندما أخرج يسوع الباعة من الهيكل ورفض أن يصير بيت أبيه بيت تجارة.","answers":["تطهير المسيح للهيكل","شفاء المفلوج في البيت","زيارة المسيح لزكّا","التعليم من السفينة"]},
+  {"ps":"22:1","verse":"إلهي، إلهي، لماذا تركتني، بعيدًا عن خلاصي، عن كلام زفيري؟","kind":"اقتباس مباشر","ref":"متى ٢٧: ٤٦","why":"نحو الساعة التاسعة صرخ يسوع بصوت عظيم وهو على الصليب، مستخدمًا الكلمات التي يبدأ بها هذا المزمور.","answers":["صرخة المسيح على الصليب","صلاة المسيح في البستان","مناداة لعازر من القبر","صلاة المسيح قبل اختيار الرسل"]},
+  {"ps":"110:4","verse":"أقسم الرب ولن يندم. أنت كاهن إلى الأبد على رتبة ملكي صادق.","kind":"اقتباس مباشر","ref":"عبرانيين ٧: ١٧، ٢٣–٢٥","why":"تشرح الرسالة أن المسيح له كهنوت دائم لأنه حيّ في كل حين، ويشفع في الذين يتقدّمون به إلى الله.","answers":["كهنوت المسيح الأبدي","ولادة المسيح في بيت لحم","صوم المسيح أربعين يومًا","صعود المسيح إلى السماء"]},
+  {"ps":"78:2","verse":"أفتح بمثل فمي. أذيع ألغازًا منذ القدم.","kind":"اقتباس مباشر","ref":"متى ١٣: ٣٤–٣٥","why":"ربط متى هذه الآية بطريقة تعليم يسوع للجموع. فقد كلّمهم بأمثال، مثل حبّة الخردل والخميرة.","answers":["تعليم المسيح بالأمثال","إرسال التلاميذ للكرازة","قراءة سفر إشعياء في المجمع","إعطاء الوصية بالمحبة"]},
+  {"ps":"69:21","verse":"ويجعلون في طعامي علقمًا، وفي عطشي يسقونني خلًّا.","kind":"إشارة مسيانية","ref":"يوحنا ١٩: ٢٨–٣٠","why":"قال يسوع على الصليب «أنا عطشان»، فرفعوا إلى فمه إسفنجة مملوءة خلًّا.","answers":["تقديم الخلّ للمسيح على الصليب","تحويل الماء إلى خمر","طلب الماء من السامرية","تأسيس سرّ الإفخارستيا"]},
+  {"ps":"110:1","verse":"قال الرب لربي، اجلس عن يميني حتى أضع أعداءك موطئًا لقدميك.","kind":"اقتباس مباشر","ref":"أعمال الرسل ٢: ٣٢–٣٦","why":"استشهد بطرس بكلام داود ليشرح كيف أقام الله يسوع ورفعه إلى يمينه.","answers":["جلوس المسيح عن يمين الآب","نزول الروح في المعمودية","ميلاد المسيح من العذراء","هرب العائلة إلى مصر"]},
+  {"ps":"8:2","verse":"من أفواه الأطفال والرضّع أسّست حمدًا بسبب أضدادك، لتسكيت عدوّ ومنتقم.","kind":"اقتباس مباشر","ref":"متى ٢١: ١٥–١٦","why":"هتف الأولاد في الهيكل «أوصنّا لابن داود». فردّ يسوع على المعترضين بكلمات هذا المزمور.","answers":["تسبيح الأولاد للمسيح في الهيكل","زيارة الرعاة للمذود","تقديم الطفل يسوع في الهيكل","شفاء ابنة يايرس"]},
+  {"ps":"22:8","verse":"اتّكل على الرب فلينجّه، لينقذه لأنه سُرَّ به.","kind":"إشارة مسيانية","ref":"متى ٢٧: ٤١–٤٣","why":"ردّد رؤساء الكهنة والكتبة والشيوخ هذا المعنى ساخرين من يسوع، وطالبوا أن ينقذه الله من الصليب.","answers":["سخرية الرؤساء من المسيح المصلوب","محاولة هيرودس قتل الطفل يسوع","تجربة المسيح في البرية","رفض أهل السامرة استقباله"]},
+  {"ps":"34:20","verse":"يحفظ جميع عظامه. واحد منها لا ينكسر.","kind":"إشارة مسيانية","ref":"يوحنا ١٩: ٣٢–٣٦","why":"عندما رأى الجنود أن يسوع قد مات، لم يكسروا ساقيه. وترتبط الصورة أيضًا بخروف الفصح في خروج ١٢: ٤٦.","answers":["عدم كسر ساقي المسيح","طعن جنب المسيح بالحربة","دفن المسيح في قبر جديد","دحرجة الحجر عن القبر"]},
+  {"ps":"117:1","verse":"سبحوا الرب يا كل الأمم. حمدوه يا كل الشعوب.","kind":"اقتباس مباشر","ref":"رومية ١٥: ١١","why":"يقتبس بولس الرسول هذه الآية في حديثه عن تمجيد الأمم لله بسبب رحمته في المسيح، ودعوة الشعوب جميعًا إلى التسبيح.","prayer":"الغروب","ag":116,"answers":["تمجيد الأمم لله من أجل رحمته","دعوة الصيادين الأربعة","ترنيم الملائكة عند الميلاد","عظة المسيح على الجبل"]},
+  {"ps":"118:17","verse":"لا أموت بل أحيا وأحدث بأعمال الرب.","kind":"إشارة رمزية","ref":"رومية ٦: ٩","why":"تستعمل القراءة المسيحية عبارة الحياة والغلبة على الموت في تأمل القيامة؛ لا يقتبس العهد الجديد هذه الآية كنبوءة مباشرة.","prayer":"الغروب","ag":117,"answers":["انتصار المسيح على الموت","خضوع الرياح لأمر المسيح","شفاء عبد قائد المئة","ظهور النجم للمجوس"]},
+  {"ps":"118:22–23","verse":"الحجر الذي رفضه البناؤون قد صار رأس الزاوية. من قبل الرب كان هذا، وهو عجيب في أعيننا.","kind":"اقتباس مباشر","ref":"متى ٢١: ٤٢؛ أعمال ٤: ١١","why":"طبق السيد المسيح صورة الحجر المرفوض على نفسه، وهو الذي صار حجر الزاوية.","prayer":"الغروب","ag":117,"answers":["رفض المسيح الذي صار حجر الزاوية","بناء الهيكل في أورشليم","إقامة لعازر من القبر","تغيير اسم سمعان إلى بطرس"]},
+  {"ps":"118:25–26","verse":"آه يا رب خلص! آه يا رب أنقذ! مبارك الآتي باسم الرب. باركناكم من بيت الرب.","kind":"اقتباس وإشارة مسيانية","ref":"متى ٢١: ٩","why":"هتف الجموع للمسيح «أوصنّا» أي خلّصنا، واستقبلوه بقولهم «مبارك الآتي باسم الرب». ","prayer":"الغروب","ag":117,"answers":["هتاف الجموع عند دخول أورشليم","صراخ التلاميذ في العاصفة","طلب اللص اليمين على الصليب","صلاة العشّار في الهيكل"]},
+  {"ps":"129:3","verse":"على ظهري حرث الحراث. طولوا أتلامهم.","kind":"إشارة رمزية","ref":"متى ٢٧: ٢٦؛ يوحنا ١٩: ١","why":"صورة الظهر المجروح تشبه آلام المسيح وجلده قبل الصليب. المزمور في معناه الأصلي يتكلم عن ضيق إسرائيل؛ وليست الآية اقتباسًا حرفيًا في الإنجيل.","prayer":"الغروب","ag":128,"answers":["جَلْد المسيح قبل الصلب","حمل سمعان القيرواني للصليب","سقوط الحرّاس عند القبر","عمل المسيح في الناصرة"]},
+  {"ps":"130:7","verse":"ليرج إسرائيل الرب، لأن عند الرب الرحمة وعنده فدى كثير.","kind":"إشارة مسيانية","ref":"أفسس ١: ٧","why":"رجاء الفداء الكثير في المزمور يجد تمامه في القراءة المسيحية في الفداء بدم المسيح وغفران الخطايا.","prayer":"النوم","ag":129,"answers":["الفداء بدم المسيح وغفران الخطايا","تقديم هدايا المجوس","إخراج الباعة من الهيكل","تسكين العاصفة"]},
+  {"ps":"130:8","verse":"وهو يفدي إسرائيل من كل آثامه.","kind":"إشارة مسيانية","ref":"متى ١: ٢١","why":"يتوافق وعد الفداء من الآثام مع بشارة الملاك بأن يسوع يخلص شعبه من خطاياهم.","prayer":"النوم","ag":129,"answers":["خلاص الشعب من خطاياهم بيسوع","إقامة ابنة يايرس","تمجيد الأطفال للمسيح","إرسال التلاميذ اثنين اثنين"]},
+  {"ps":"132:11","verse":"أقسم الرب لداود بالحق، لا يرجع عنه: من ثمرة بطنك أجعل على كرسيك.","kind":"وعد مسياني","ref":"أعمال الرسل ٢: ٣٠؛ لوقا ١: ٣٢–٣٣","why":"ربط بطرس وعد الله لداود بثمرة نسله بقيامة المسيح، وذكر الملاك أن يسوع يرث كرسي داود.","prayer":"النوم","ag":131,"answers":["وراثة المسيح عرش داود","وقوف المسيح أمام بيلاطس","دخول المسيح بيت زكّا","حديث المسيح مع نيقوديموس"]},
+  {"ps":"132:17","verse":"هناك أنبت قرنًا لداود. رتبت سراجًا لمسيحي.","kind":"إشارة مسيانية","ref":"لوقا ١: ٦٩","why":"يظهر تعبير قرن الخلاص من بيت داود في تسبحة زكريا إشارة إلى المخلص.","prayer":"النوم","ag":131,"answers":["ظهور المخلّص من بيت داود","ظهور نجمة في المشرق","زيارة مريم لأليصابات","مثل العذارى الحكيمات"]},
+  {"ps":"141:2","verse":"لتستقم صلاتي كالبخور قدامك. ليكن رفع يدي كذبيحة مسائية.","kind":"إشارة رمزية","ref":"أفسس ٥: ٢","why":"تذكر صورة ذبيحة المساء في التأمل المسيحي بذبيحة المسيح الذي بذل نفسه، وليست اقتباسًا مباشرًا عنه.","prayer":"النوم","ag":140,"answers":["بذل المسيح نفسه ذبيحة لله","تقديم المجوس اللبان","دخول زكريا ليبخّر","الصلاة قبل إشباع الجموع"]},
+  {"ps":"146:7","verse":"المجري حكمًا للمظلومين، المعطي خبزًا للجياع. الرب يطلق الأسرى.","kind":"إشارة مسيانية","ref":"لوقا ٤: ١٨؛ يوحنا ٦: ١١","why":"تظهر أعمال الرحمة والتحرير والإشباع في خدمة المسيح. الإعلان في لوقا ٤ مأخوذ من إشعياء، وليس اقتباسًا مباشرًا من المزمور.","prayer":"النوم","ag":145,"answers":["إشباع المسيح للجياع وتحرير المأسورين","معمودية المسيح في الأردن","دخول المسيح أورشليم","تجربة المسيح على الجبل"]},
+  {"ps":"146:8","verse":"الرب يفتح أعين العمي. الرب يقوم المنحنين. الرب يحب الصديقين.","kind":"إشارة مسيانية","ref":"متى ١١: ٤–٥؛ لوقا ٧: ٢٢","why":"فتح أعين العمي وإقامة المنحنين من أعمال الرب التي ظهرت في خدمة السيد المسيح.","prayer":"النوم","ag":145,"answers":["إعادة البصر للعميان","إقامة الموتى","شفاء المرضى بالبرص","تهدئة البحر"]},
+  {"ps":"147:3","verse":"يشفي المنكسري القلوب، ويجبر كسرهم.","kind":"إشارة مسيانية","ref":"لوقا ٤: ١٨","why":"شفاء منكسري القلوب يشبه رسالة السيد المسيح التي أعلنها في الناصرة من سفر إشعياء.","prayer":"النوم","ag":146,"answers":["شفاء منكسري القلوب","إرسال السبعين للخدمة","عودة المسيح من مصر","صعود المسيح إلى السماء"]},
+  {"ps":"147:15","verse":"يرسل كلمته في الأرض. سريعًا جدًا يجري قوله.","kind":"إشارة رمزية","ref":"يوحنا ١: ١، ١٤","why":"يربط التأمل المسيحي إرسال كلمة الله إلى الأرض بتجسد الكلمة. السياق الأصلي للمزمور يصف أمر الله للخليقة، لذلك لا نعدّها اقتباسًا نبويًا مباشرًا.","prayer":"النوم","ag":147,"answers":["تجسّد كلمة الله","صوم المسيح في البرية","كهنوت المسيح الأبدي","إقامة الشاب ابن الأرملة"]}
+];
+const $=id=>document.getElementById(id);
+const number=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function mix(list){
+ const a=list.slice();
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  const x=a[i];a[i]=a[j];a[j]=x;
+ }
+ return a;
+}
+function el(tag,txt,cls){
+ const node=document.createElement(tag);
+ if(txt!=null) node.textContent=txt;
+ if(cls)node.className=cls;
+ return node;
+}
+const modes=[
+ {title:'جولة سريعة',pool:bank.filter(q=>q.kind!=='إشارة رمزية'),size:10},
+ {title:'صلاة الغروب',pool:bank.filter(q=>q.prayer==='الغروب')},
+ {title:'صلاة النوم',pool:bank.filter(q=>q.prayer==='النوم')},
+ {title:'كل الأسئلة',pool:bank}
+];
+let mode=0,questions=[],log=[],score=0,answered=false,reviewing=false,lastFocus;
+function start(id,missed,initial){
+ mode=id;reviewing=!!missed;
+ const m=modes[id];
+ let a=mix(missed||m.pool);
+ if(initial) a=[bank[0]].concat(a.filter(q=>q!==bank[0]));
+ questions=!missed&&m.size?a.slice(0,m.size):a;
+ log=[];score=0;
+ $('results').hidden=true;$('game').hidden=false;
+ showQuestion(initial);
+}
+function statusLine(i){
+ $('counter').textContent='السؤال '+number(i+1)+' من '+number(questions.length);
+ $('score').textContent=score===2?'نقطتان':number(score)+(score>=3&&score<=10?' نقاط':' نقطة');
+ $('track').textContent='';
+ questions.forEach((q,k)=>$('track').appendChild(el('span',null,log[k]?(log[k].ok?'good':'bad'):k===i?'now':'')));
+}
+function ref(q){return 'مزمور '+number(q.ps)}
+function showQuestion(initial){
+ answered=false;
+ const i=log.length,q=questions[i];
+ $('feedback').hidden=true;$('caption').hidden=false;
+ statusLine(i);
+ $('caption').querySelector('span').textContent=reviewing?'مراجعة الأخطاء':modes[mode].title+((mode===1||mode===2)?' · مزمور '+number(q.ag)+' في الأجبية':'');
+ $('psalm').textContent=ref(q);
+ $('verse').textContent='«'+q.verse.replace(/\.$/,'')+'»';
+ $('verse').className=q.verse.length>62?'long':'';
+ $('prompt').textContent=q.kind==='إشارة رمزية'?'الآية دي بترمز لإيه؟':q.kind==='إشارة مسيانية'?'الآية دي بتشير لإيه؟':'الآية دي نبوّة عن إيه؟';
+ $('choices').textContent='';
+ mix(q.answers).forEach((answer,k)=>{
+  const b=el('button',null,'choice');
+  b.appendChild(el('span','أبجد'[k],'letter'));
+  b.appendChild(el('span',answer));
+  b.onclick=()=>{if(!answered&&log.length===i)check(q,answer)};
+  $('choices').appendChild(b);
+ });
+ const stage=$('stage');
+ stage.classList.remove('enter'); void stage.offsetWidth;stage.classList.add('enter');
+ if(!initial)$('verse').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function check(q,answer){
+ answered=true;
+ const ok=q.answers[0]===answer;
+ if(ok)score++;
+ log.push({q,answer,ok});
+ statusLine(log.length-1);
+ Array.from($('choices').children).forEach(b=>{
+  b.disabled=true;
+  const value=b.lastChild.textContent;
+  const right=value===q.answers[0];
+  if(right||value===answer){
+   b.classList.add(right?'right':'wrong');
+   b.firstChild.innerHTML='<svg aria-hidden="true"><use href="#'+(right?'check':'x')+'"/></svg>';
+   b.setAttribute('aria-label',(right?'الإجابة الصحيحة، ':'إجابة خاطئة، ')+value);
+  }
+ });
+ $('verdict').textContent=ok?'إجابة صحيحة!':'إجابة غير صحيحة';
+ $('verdict').className=ok?'':'miss';
+ $('kind').textContent=q.kind;
+ $('correct').textContent='الإجابة الصحيحة هي '+q.answers[0];
+ $('explanation').textContent=q.why;
+ $('reference').textContent=q.ref;
+ $('next').querySelector('span').textContent=log.length===questions.length?'شوف النتيجة':'السؤال التالي';
+ $('caption').hidden=true;$('feedback').hidden=false;
+ $('verdict').focus({preventScroll:true});
+ $('feedback').scrollIntoView({block:'nearest'});
+}
+$('next').onclick=()=>{
+ if(!answered)return;
+ if(log.length===questions.length)finish();else showQuestion(false);
+};
+function finish(){
+ $('game').hidden=true;$('results').hidden=false;
+ $('message').textContent=score===log.length?'برافو! كل إجاباتك صح':score*2>=log.length?'أحسنت! خلّصت الجولة':'خلّصت الجولة، جرّب تاني!';
+ $('total').textContent=number(score)+' من '+number(log.length);
+ $('retry').hidden=score===log.length;
+ $('reviews').textContent='';
+ log.forEach(({q,answer,ok},i)=>{
+  const d=el('details');
+  d.appendChild(el('summary',number(i+1)+' · '+ref(q)+(ok?' — صح':' — محتاجة مراجعة')));
+  d.appendChild(el('p','«'+q.verse+'»','reviewVerse'));
+  if(!ok)d.appendChild(el('p','اختيارك كان '+answer,'err'));
+  d.appendChild(el('strong','الإجابة الصحيحة هي '+q.answers[0]));
+  d.appendChild(el('p',q.why));
+  d.appendChild(el('small',q.kind+' · '+q.ref));
+  $('reviews').appendChild(d);
+ });
+ $('message').focus({preventScroll:true});window.scrollTo(0,0);
+}
+$('again').onclick=()=>start(mode);
+$('retry').onclick=()=>start(mode,log.filter(r=>!r.ok).map(r=>r.q));
+function closeOverlay(){
+ $('overlay').hidden=true;document.body.style.overflow='';
+ if(lastFocus)lastFocus.focus({preventScroll:true});
+}
+function openOverlay(help){
+ lastFocus=document.activeElement;
+ $('dialogTitle').textContent=help?'طريقة اللعب':'اختار جولة جديدة';
+ $('help').hidden=!help;$('modes').hidden=help;
+ $('modeList').textContent='';
+ if(!help)modes.forEach((m,i)=>{
+  const b=el('button',m.title,'mode'+(mode===i&&!reviewing?' selected':''));
+  const n=m.size||m.pool.length;
+  b.appendChild(el('span',number(n)+(n<=10?' أسئلة':' سؤالًا')));
+  b.onclick=()=>{closeOverlay();start(i)};
+  $('modeList').appendChild(b);
+ });
+ $('restartNote').textContent=log.length&&!$('game').hidden?'اختيار أي جولة هيبدأ من الأول ويصفّر النتيجة الحالية.':'اختار الجولة عشان تبدأ اللعب.';
+ $('overlay').hidden=false;document.body.style.overflow='hidden';$('close').focus();
+}
+$('change').onclick=()=>openOverlay(false);
+$('info').onclick=()=>openOverlay(true);
+$('close').onclick=closeOverlay;
+$('overlay').onclick=e=>{if(e.target===$('overlay'))closeOverlay()};
+document.addEventListener('keydown',e=>{
+ if($('overlay').hidden)return;
+ if(e.key==='Escape')closeOverlay();
+ if(e.key==='Tab'){
+  const first=$('close'),last=$('modeList').lastElementChild||first;
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+start(0,null,true);
+// Paint the background at the viewport size. A fixed seed keeps the skyline still.
+function landscape(){
+ const canvas=$('sky'),c=canvas.getContext('2d');
+ if(!c)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ c.scale(ratio,ratio);
+ let seed=778;
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ function rect(x,y,a,b,col){c.fillStyle=col;c.fillRect(x,y,a,b)}
+ function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ function path(d,col){c.fillStyle=col;c.fill(new Path2D(d))}
+ function glow(x,y,r,color){
+  let g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'rgba(255,186,98,0)');dot(x,y,r,g)
+ }
+ const g=c.createLinearGradient(0,0,0,h);
+ [[0,'#080f29'],[.24,'#172955'],[.43,'#42497c'],[.53,'#996584'],[.615,'#f49d75'],[.65,'#ffcb83'],[1,'#111931']].forEach(([k,v])=>g.addColorStop(k,v));
+ rect(0,0,w,h,g);
+ for(let i=0;i<w*h/1700;i++){
+  let x=rand()*w,y=rand()*.52*h,r=.28+rand()*.91;
+  c.globalAlpha=(.3+rand()*.67)*(1-y/h);
+  dot(x,y,r,'#fff3cc');
+  if(r>1.12)glow(x,y,r*6,'#ffd09380')
+ }
+ c.globalAlpha=1;
+ function star(x,y,size){
+  glow(x,y,size*2.5,'#ffbc5599');glow(x,y,size,'#ffdf96bb');
+  c.save();c.translate(x,y);c.scale(size/24,size/24);
+  path('M0 -32Q1 -3 3 -3L18 -16L4 -1Q4 0 24 0Q4 1 4 2L15 15L2 4Q1 5 0 35Q-1 5 -2 4L-15 15L-4 2Q-4 1 -24 0Q-4 0 -4 -1L-18 -16L-3 -3Q-1 -3 0 -32','#ffebae');
+  dot(0,0,3,'#ffffff');c.restore()
+ }
+ const edge=Math.min(w*.12,Math.max(30,(w-800)*.27));
+ star(edge,h*.254,Math.min(21,w/55));star(w-edge*.72,.33*h,8);star(w*.72,h*.105,5);
+ for(let i=0;i<45;i++){
+  const x=rand()*w,y=h*(.43+rand()*.19),a=rand()*w*.19;
+  c.fillStyle='rgba(255,198,162,'+(.025+rand()*.10)+')';
+  c.beginPath();c.ellipse(x,y,a,rand()*3.5+1,-.03,0,Math.PI*2);c.fill()
+ }
+ function hill(base,amp,col){
+  let a=rand()*7,t=rand()*7;
+  c.beginPath();c.moveTo(0,h);
+  for(let x=0;x<w+6;x+=4){
+   const y=base+amp*(Math.sin(a+x/108)+.4*Math.sin(x/42+t)+.13*Math.cos(x/17+a)+rand()*.08);
+   c.lineTo(x,y)
+  }
+  c.lineTo(w,h);c.fillStyle=col;c.fill();
+ }
+ hill(.62*h,h*.035,'#9e6070');hill(.66*h,h*.04,'#714e70');hill(.69*h,h*.045,'#423c65');
+ const unit=Math.min(1.55,Math.max(.55,w/1310),h/720);
+ function cypress(x,y,s,col){
+  c.save();c.translate(x,y);c.scale(s,s);
+  path('M-2 0L-3 -11 Q-14 -18 -10 -45 L-9 -42 Q-12 -55 -7 -69 L-6 -66 Q-5 -90 0 -103 Q5 -89 6 -74 L7 -77 Q10 -64 9 -48 L10 -52 Q16 -19 3 -10 L2 0Z',col);
+  c.restore();
+ }
+ function house(x,y,s,front,side,dome,lit){
+  c.save();c.translate(x,y);c.scale(s,s);
+  rect(0,0,44,80,front);rect(32,0,13,80,side);
+  if(dome){
+   dot(20,-3,16,front);rect(4,-5,32,6,front);
+   path('M20 -19Q38 -18 36 -2H27Q29 -14 20 -19',side);
+   rect(19,-24,2,7,side);dot(20,-25,1.6,side)
+  }
+  rect(-1,-2,47,4,side);rect(0,-2,32,1,'#feb07877');
+  for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+   let a=6+i*9,b=11+17*j,on=rand()<lit;
+   if(on)glow(a+2,b+2,10,'#ffb74588');
+   let fill=on?(rand()>.5?'#ffe69b':'#ffa755'):side;
+   dot(a+2,b,2,fill);rect(a,b,4,6,fill);
+  }
+  c.restore()
+ }
+ for(let side=0;side<2;side++){
+  c.save();c.translate(side?w:0,h*.66);c.scale(side?-unit:unit,unit);
+  for(let i=0;i<3;i++){
+   let x=-40;
+   while(x<530){
+    let s=.32+rand()*.36+i*.19,y=-57+i*51+Math.sin(x/64+side)*21+rand()*35+x*.18;
+    if(rand()<.24)cypress(x+8,y+12,s*.95,'#292844');
+    house(x,y,s,['#a06169','#694561','#393456'][i],['#784b65','#4d3a5b','#262645'][i],rand()<.23,.33);
+    x+=s*38;
+   }
+  }
+  c.restore()
+ }
+ c.save();c.translate(0,h*.66);c.scale(unit,unit);
+ cypress(19,26,1.38,'#322947');cypress(165,57,1,'#342946');
+ house(46,-37,1.68,'#5a3d55','#392e4c',true,.6);
+ house(0,14,1.45,'#3d304a','#25243f',false,.22);
+ house(94,11,1.17,'#493450','#2a2641',false,.55);
+ c.restore();
+ hill(h*.80,h*.045,'#232440');
+ for(let i=0;i<w/5;i++){
+  let x=rand()*w,y=h*(.77+.08*rand())+8*Math.sin(x/30);
+  dot(x,y,rand()*1.6,'#ffbc6e');glow(x,y,6,'#ffc77266');
+ }
+ for(let side=0;side<2;side++){
+  c.save();c.translate(side?w:0,h*.82);c.scale(side?-unit:unit,unit);
+  if(side){cypress(45,12,2.15,'#151b34');cypress(82,10,1.76,'#191e37');cypress(155,41,1.44,'#171c39');house(93,-42,1.2,'#312840','#1c1e37',true,.52)}
+  else {cypress(89,23,1.13,'#141930');cypress(115,15,.78,'#181d38')}
+  for(let i=0;i<24;i++){
+   const x=rand()*480,y=9+rand()*32+x*.23;
+   dot(x,y,rand()*35+15,'#10162f')
+  }
+  path('M0 -8 Q112 10 247 72T720 155V600H0Z','#10162f');
+  c.restore()
+ }
+ hill(h*.94,h*.036,'#0b1127');
+}
+landscape();
+let timer;
+window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(landscape,125)});
+</script>
+</body>
+</html>
