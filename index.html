@@ -58,15 +58,15 @@
 <div class="player-field"><label for="playerName">اسم المتسابق</label><input id="playerName" name="playerName" type="text" maxlength="40" autocomplete="name" placeholder="اكتب اسمك هنا" required><span id="playerError" class="player-error" role="alert"></span></div>
 <button class="primary start" id="startBtn">ابدأ اللعبة</button>
 </div>
-<aside class="hero"><div class="ornament" aria-hidden="true">✝</div><blockquote>«لا بد أن يتم جميع ما هو مكتوب عني في ناموس موسى والأنبياء والمزامير»</blockquote><p class="verse-ref">لوقا ٢٤ : ٤٤</p><div class="how"><h3>كيف تلعب؟</h3><ol><li>اقرأ المزمور كاملاً واختر آية أو أكثر.</li><li>إذا لم تجد نبوة أو إشارة محددة، اختر «لا توجد».</li><li>انتقل للمزمور التالي ليتم حساب اختياراتك تلقائيًا، وراجع الشواهد في النتيجة النهائية.</li></ol></div></aside>
+<aside class="hero"><div class="ornament" aria-hidden="true">✝</div><blockquote>«لا بد أن يتم جميع ما هو مكتوب عني في ناموس موسى والأنبياء والمزامير»</blockquote><p class="verse-ref">لوقا ٢٤ : ٤٤</p><div class="how"><h3>كيف تلعب؟</h3><ol><li>اقرأ المزمور كاملاً واختر آية أو أكثر.</li><li>يمكنك اختيار «تخطي المزمور» دون كسب نقاط لهذا المزمور.</li><li>انتقل للمزمور التالي ليتم حساب اختياراتك تلقائيًا، وراجع الشواهد في النتيجة النهائية.</li></ol></div></aside>
 </div><div class="note"><span class="i">i</span><p>النصوص بترجمة فان دايك وترقيم المزامير بحسب الأجبية. الأسئلة تميّز بين الاقتباسات المباشرة والإشارات التأملية.</p></div>
 </section>
-<section id="game" hidden><div class="game-grid"><article class="game-main"><div class="game-head"><span class="tag" id="prayerTag"></span><span class="game-count" id="gameCount"></span><span class="timer" id="timer" role="timer" aria-live="off" aria-label="الوقت المتبقي أربع دقائق"><span>الوقت المتبقي</span><b id="timerValue">٤:٠٠</b></span></div><h2 id="psalmTitle" tabindex="-1"></h2><p class="subtitle" id="psalmRef"></p><p class="instruction" id="instruction">ظلّل كل آية تجد فيها نبوة أو إشارة مسيانية محددة، ثم اضغط «المزمور التالي» لحساب اختيارك تلقائيًا.</p><div class="verse-list" id="verseList" role="group" aria-label="آيات المزمور"></div><button class="none" id="noneBtn" aria-pressed="false"><span id="noneMark">○</span> لا توجد نبوة أو إشارة محددة في هذا المزمور</button><div class="actions"><span class="sel-count" id="selectionCount" aria-live="polite">لم تختر أي آية</span><button class="primary" id="nextBtn" disabled>المزمور التالي</button></div></article><aside class="side"><div class="panel"><span class="panel-label">نقاطك</span><div class="score" id="score">٠ <small>نقطة</small></div></div><div class="panel"><span class="panel-label">تقدمك</span><div class="progress" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><span class="game-count" id="progressText"></span><div class="dots" id="dots" aria-hidden="true"></div></div><div class="panel tip"><h3>تذكّر</h3><p>ليست كل آية نبوة مباشرة. بعض الآيات إشارات روحية أو رمزية نجد معناها في حياة السيد المسيح.</p></div></aside></div></section>
+<section id="game" hidden><div class="game-grid"><article class="game-main"><div class="game-head"><span class="tag" id="prayerTag"></span><span class="game-count" id="gameCount"></span><span class="timer" id="timer" role="timer" aria-live="off" aria-label="الوقت المتبقي أربع دقائق"><span>الوقت المتبقي</span><b id="timerValue">٤:٠٠</b></span></div><h2 id="psalmTitle" tabindex="-1"></h2><p class="subtitle" id="psalmRef"></p><p class="instruction" id="instruction">ظلّل كل آية تحمل نبوة أو إشارة مسيانية، أو اختر «تخطي المزمور» دون كسب نقاط.</p><div class="verse-list" id="verseList" role="group" aria-label="آيات المزمور"></div><button class="none" id="skipBtn" aria-pressed="false"><span id="skipMark">○</span> تخطي المزمور (٠ من ١٠)</button><div class="actions"><span class="sel-count" id="selectionCount" aria-live="polite">لم تختر أي آية</span><button class="primary" id="nextBtn" disabled>المزمور التالي</button></div></article><aside class="side"><div class="panel"><span class="panel-label">نقاطك</span><div class="score" id="score">٠ <small>نقطة</small></div></div><div class="panel"><span class="panel-label">تقدمك</span><div class="progress" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><span class="game-count" id="progressText"></span><div class="dots" id="dots" aria-hidden="true"></div></div><div class="panel tip"><h3>تذكّر</h3><p>ليست كل آية نبوة مباشرة. بعض الآيات إشارات روحية أو رمزية نجد معناها في حياة السيد المسيح.</p></div></aside></div></section>
 <section id="result" hidden><div class="result-card"><div class="result-top"><div class="medal" aria-hidden="true">✝</div><p class="eyebrow">أتممت المسابقة</p><p id="resultPlayer" class="eyebrow"></p><h2 id="resultTitle">أحسنت!</h2><p id="resultMsg" class="intro" style="margin:10px auto"></p></div><div class="result-stats"><div class="stat"><b id="finalScore"></b><span>النقاط</span></div><div class="stat"><b id="finalCorrect"></b><span>مزامير صحيحة بالكامل</span></div><div class="stat"><b id="finalPercent"></b><span>النتيجة</span></div></div><button class="primary" id="restartBtn">العب مرة أخرى</button><div class="review"><h3>راجع إجاباتك</h3><div id="reviewList"></div></div></div></section>
 </main>
 <footer class="footer"><button id="sourcesBtn">عن النصوص ومصادر الشواهد</button></footer>
-<dialog class="modal" id="help"><div class="modal-head"><h2>طريقة اللعب</h2><button class="textbutton" data-close>إغلاق</button></div><ul><li>اختر صلاة الغروب أو النوم أو الصلاتين معًا.</li><li>اضغط على الآيات التي تعتقد أنّها تحمل نبوة أو إشارة مسيانية. اضغط مرة أخرى لإلغاء التظليل.</li><li>قد يحتوي المزمور على أكثر من آية تحمل نبوة أو إشارة مسيانية؛ راجع الشواهد في النتيجة النهائية.</li><li>لديك أربع دقائق لإكمال الجولة؛ عند انتهاء الوقت تظهر نتيجتك تلقائيًا.</li><li>عند الضغط على «المزمور التالي» تُحسب اختياراتك تلقائيًا، ويمكنك مراجعة الإجابات والشواهد في النتيجة النهائية.</li><li>لكل مزمور ١٠ نقاط، وتمنح نقاطًا جزئية للاختيارات الصحيحة غير المكتملة بعد خصم الاختيارات الخاطئة.</li></ul><p>الهدف هو التعلّم والتأمل، وليس حصر كل التفسيرات الروحية للمزامير.</p><button class="primary" data-close>فهمت</button></dialog>
-<dialog class="modal" id="sources"><div class="modal-head"><h2>النصوص والشواهد</h2><button class="textbutton" data-close>إغلاق</button></div><p>المزامير بترجمة فان دايك العربية (النص الكتابي في الملكية العامة)، مرتبة بحسب الصلاتين في الأجبية، مع عرض رقم المزمور في الكتاب المقدس وأرقام آياته. قد تختلف صياغتها عن النسخة الطقسية للأجبية.</p><ul><li><a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">ترجمة فان دايك العربية</a></li><li><a href="https://doxali.org/ar/agpeya/vespers" target="_blank" rel="noopener">ترتيب مزامير صلاة الغروب</a></li><li><a href="https://coptara.org/ar/agpeya/compline" target="_blank" rel="noopener">ترتيب مزامير صلاة النوم</a></li></ul><p>مفتاح الإجابة تعليمي: الاقتباس المباشر يختلف عن الإشارة المسيانية أو التأمل الرمزي. عند اختيار «لا توجد» نقصد عدم وجود إجابة محددة في مفتاح هذه اللعبة، وليس نفي كل قراءة مسيحية ممكنة. يُستحسن مراجعة النص والتفسير مع خادم مختص قبل استخدام المسابقة رسميًّا.</p><button class="primary" data-close>رجوع</button></dialog>
+<dialog class="modal" id="help"><div class="modal-head"><h2>طريقة اللعب</h2><button class="textbutton" data-close>إغلاق</button></div><ul><li>اختر صلاة الغروب أو النوم أو الصلاتين معًا.</li><li>اضغط على الآيات التي تعتقد أنّها تحمل نبوة أو إشارة مسيانية. اضغط مرة أخرى لإلغاء التظليل.</li><li>في كل مزمور آية واحدة على الأقل تحمل نبوة أو إشارة مسيانية.</li><li>اختيار «تخطي المزمور» يلغي تظليل الآيات ويمنحك صفرًا من ١٠ لهذا المزمور. يمكنك تغيير اختيارك قبل الانتقال.</li><li>لديك أربع دقائق لإكمال الجولة؛ عند انتهاء الوقت تظهر نتيجتك تلقائيًا.</li><li>عند الضغط على «المزمور التالي» أو «اعرض النتيجة» تُحسب اختياراتك تلقائيًا، ويمكنك مراجعة الإجابات والشواهد في النتيجة النهائية.</li><li>لكل مزمور ١٠ نقاط، وتمنح نقاطًا جزئية للاختيارات الصحيحة غير المكتملة بعد خصم الاختيارات الخاطئة.</li></ul><p>الهدف هو التعلّم والتأمل، وليس حصر كل التفسيرات الروحية للمزامير.</p><button class="primary" data-close>فهمت</button></dialog>
+<dialog class="modal" id="sources"><div class="modal-head"><h2>النصوص والشواهد</h2><button class="textbutton" data-close>إغلاق</button></div><p>المزامير بترجمة فان دايك العربية (النص الكتابي في الملكية العامة)، مرتبة بحسب الصلاتين في الأجبية، مع عرض رقم المزمور في الكتاب المقدس وأرقام آياته. قد تختلف صياغتها عن النسخة الطقسية للأجبية.</p><ul><li><a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">ترجمة فان دايك العربية</a></li><li><a href="https://doxali.org/ar/agpeya/vespers" target="_blank" rel="noopener">ترتيب مزامير صلاة الغروب</a></li><li><a href="https://coptara.org/ar/agpeya/compline" target="_blank" rel="noopener">ترتيب مزامير صلاة النوم</a></li></ul><p>مفتاح الإجابة تعليمي: الاقتباس المباشر يختلف عن الإشارة المسيانية أو التأمل الرمزي. يتضمن مفتاح الإجابة آية واحدة على الأقل لكل مزمور. يُستحسن مراجعة النص والتفسير مع خادم مختص قبل استخدام المسابقة رسميًّا.</p><button class="primary" data-close>رجوع</button></dialog>
 <script>
 // Arabic Van Dyck (public-domain historic translation); prayer boundaries use Agpeya numbering.
 const make = (ag, bible, prayer, txt, answers = {}, offset=1) => ({
@@ -111,7 +111,7 @@ n(147,147,`سبحي يا أورشليم الرب. سبحي إلهك يا صهي�
 <script>
 const $=id=>document.getElementById(id);
 const num=x=>new Intl.NumberFormat('ar-EG').format(x);
-let mode='all', queue=[], index=0, selected=new Set(), none=false, checked=false, results=[], score=0, playerName='', timerInterval=null, timerDeadline=0, timerExpired=false;
+let mode='all', queue=[], index=0, selected=new Set(), skipped=false, checked=false, results=[], score=0, playerName='', timerInterval=null, timerDeadline=0, timerExpired=false;
 const GAME_DURATION_MS=240000;
 const views=['home','game','result'];
 function show(v){if(v!=='game')stopTimer();dismissVersePop();views.forEach(id=>$(id).hidden=id!==v);window.scrollTo({top:0,behavior:'instant'});}
@@ -167,7 +167,7 @@ $('dismissPop').onclick=dismissVersePop;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissVersePop()});
 function renderQuestion(){
  dismissVersePop();
- const q=queue[index];selected=new Set();none=false;checked=false;
+ const q=queue[index];selected=new Set();skipped=false;checked=false;
  $('prayerTag').textContent=(q.prayer==='الغروب'?'☀ ':'☾ ')+'صلاة '+q.prayer;
  $('gameCount').textContent='المزمور '+num(index+1)+' من '+num(queue.length);
  $('psalmTitle').textContent='المزمور '+num(q.ag);
@@ -179,7 +179,7 @@ function renderQuestion(){
   b.onclick=()=>{
    if(checked)return;
    dismissVersePop();
-   none=false;
+   skipped=false;
    if(selected.has(v.n))selected.delete(v.n);
    else{
     selected.add(v.n);
@@ -189,16 +189,16 @@ function renderQuestion(){
   };
   $('verseList').append(b);
  });
- $('noneBtn').className='none';$('noneBtn').disabled=false;
+ $('skipBtn').className='none';$('skipBtn').disabled=false;
  $('nextBtn').hidden=false;$('nextBtn').disabled=true;$('nextBtn').textContent=index===queue.length-1?'اعرض النتيجة':'المزمور التالي';$('instruction').hidden=false;
  updateSelection();renderProgress();$('psalmTitle').focus({preventScroll:true});
 }
-$('noneBtn').onclick=()=>{if(checked)return;dismissVersePop();none=!none;selected.clear();updateSelection()};
+$('skipBtn').onclick=()=>{if(checked)return;dismissVersePop();skipped=!skipped;selected.clear();updateSelection()};
 function updateSelection(){
  document.querySelectorAll('.verse').forEach(b=>{let on=selected.has(+b.dataset.n);b.setAttribute('aria-pressed',on);b.querySelector('.mark').textContent=on?'✓':'○'});
- $('noneBtn').setAttribute('aria-pressed',none);$('noneMark').textContent=none?'✓':'○';
- $('selectionCount').textContent=none?'اخترت عدم وجود إشارة':selected.size?'عدد الآيات المظللة: '+num(selected.size):'لم تختر أي آية';
- $('nextBtn').disabled=!none&&!selected.size;
+ $('skipBtn').setAttribute('aria-pressed',skipped);$('skipMark').textContent=skipped?'✓':'○';
+ $('selectionCount').textContent=skipped?'اخترت التخطي (٠ من ١٠)':selected.size?'عدد الآيات المظللة: '+num(selected.size):'لم تختر أي آية';
+ $('nextBtn').disabled=!skipped&&!selected.size;
 }
 function renderProgress(){
  $('score').innerHTML=num(score)+' <small>من '+num(queue.length*10)+' نقطة</small>';
@@ -211,13 +211,13 @@ function saveCurrentAnswer(){
  if(checked)return;
  dismissVersePop();checked=true;
  const q=queue[index],target=Object.keys(q.answers).map(Number),hits=target.filter(n=>selected.has(n)).length,wrong=[...selected].filter(n=>!target.includes(n)).length;
- const earned=target.length?Math.round(10*Math.max(0,hits-wrong)/target.length):none?10:0;
- const perfect=target.length?hits===target.length&&wrong===0:none;
- score+=earned;results.push({q,chosen:[...selected],none,earned,perfect});
+ const earned=skipped||!target.length?0:Math.round(10*Math.max(0,hits-wrong)/target.length);
+ const perfect=!skipped&&target.length>0&&hits===target.length&&wrong===0;
+ score+=earned;results.push({q,chosen:[...selected],skipped,earned,perfect});
  $('selectionCount').textContent='تم احتساب النقاط تلقائيًا';renderProgress();
 }
 $('nextBtn').onclick=()=>{
- if(checked||(!none&&!selected.size))return;
+ if(checked||(!skipped&&!selected.size))return;
  saveCurrentAnswer();
  if(index+1<queue.length){index++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
  else finish();
@@ -230,7 +230,9 @@ function finish(timeUp=false){
  $('finalScore').textContent=num(score)+' / '+num(queue.length*10);$('finalCorrect').textContent=num(perfect);$('finalPercent').textContent=num(pct)+'٪';
  const review=$('reviewList');review.replaceChildren();
  results.forEach(r=>{const d=el('details',r.perfect?'':'incorrect'),s=el('summary','','المزمور '+num(r.q.ag)+' · '+r.q.prayer);s.append(el('span','status',num(r.earned)+' / ١٠'));d.append(s);
- const answers=Object.keys(r.q.answers).map(Number);d.append(el('p','review-text','اختيارك: '+(r.none?'لا توجد':r.chosen.map(num).join('، '))+' · الإجابة: '+(answers.length?'الآيات '+answers.map(num).join('، '):'لا توجد إشارة محددة')));
+ const answers=Object.keys(r.q.answers).map(Number);
+ const choice=r.skipped?'تخطيت المزمور':r.chosen.length?'اختيارك: '+r.chosen.map(num).join('، '):'لم تختر أي آية';
+ d.append(el('p','review-text',choice+' · الإجابة: '+answers.map(num).join('، ')));
  answers.forEach(n=>{const verse=r.q.verses.find(v=>v.n===n);d.append(el('p','review-text',num(n)+' — '+verse.text+' ('+r.q.answers[n][1]+')'))});review.append(d);
  });
 }
