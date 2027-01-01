@@ -57,6 +57,98 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(76px + env(safe-area-inset-top
  #readingBar #pace{padding:4px}
  #motionBtn{margin:0;white-space:nowrap;padding:7px 9px}
 }
+/* Themes, large countdown and room scoreboard */
+:root{--active:#356553;--hero:#24483d;--hero-border:#36594c;--tint:#edf3eb;--tint-strong:#dce8d9;--choice-bg:#fae8b7;--choice-border:#cba45d;--choice-ink:#765421;--timer-fill:#fe790e;--timer-face:#fffdf8;--timer-outline:#242e4c;--timer-shadow:#17203e;--top-bg:#fcfaf5;--button-shadow:#17372e}
+:root[data-theme="blue"]{--ink:#183954;--muted:#526c82;--paper:#f7fbff;--bg:#e6f0f8;--line:#c6d8e5;--green:#225e90;--gold:#306ca1;--gold-light:#d6eaf9;--active:#194b77;--hero:#1d4d78;--hero-border:#3c6a93;--tint:#e4f1fb;--tint-strong:#cde4f7;--choice-bg:#d9edff;--choice-border:#78afd8;--choice-ink:#224c76;--timer-fill:#3498e5;--top-bg:#f7fbff;--button-shadow:#163c5c}
+:root[data-theme="purple"]{--ink:#442855;--muted:#776486;--paper:#fffaff;--bg:#f0e8f7;--line:#ddcce8;--green:#744797;--gold:#9d63b7;--gold-light:#eadcf6;--active:#5e337d;--hero:#58356e;--hero-border:#795994;--tint:#f0e6f8;--tint-strong:#e2d2f1;--choice-bg:#eddef9;--choice-border:#b994d0;--choice-ink:#684086;--timer-fill:#a263d0;--top-bg:#fffaff;--button-shadow:#4b2d65}
+:root[data-theme="night"]{color-scheme:dark;--ink:#f1e9dc;--muted:#bcb9b0;--paper:#22283a;--bg:#141b2b;--line:#46516b;--green:#a6bce8;--gold:#f1bd72;--gold-light:#43394b;--active:#cfdbf6;--hero:#11192d;--hero-border:#56617c;--tint:#333d56;--tint-strong:#3c4969;--choice-bg:#4e402f;--choice-border:#d1a15b;--choice-ink:#ffdd9f;--timer-fill:#f6ae48;--timer-face:#f4f0e7;--top-bg:#22283a;--button-shadow:#0a1021}
+:root{--verse-bg:var(--paper)}
+.top{background:var(--top-bg)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.home-main,.hero{border-color:var(--line)}
+.hero{background:var(--hero);border-color:var(--hero-border)}
+.mode,.verse,.player-field input,.room-input{background:var(--verse-bg);color:var(--ink);border-color:var(--line)}
+.mode[aria-pressed=true]{background:var(--tint)}
+.mode[aria-pressed=true] .mode-icon{background:var(--tint-strong)}
+.mode-sub,.intro,.note,.eyebrow,.panel-label{color:var(--muted)}
+.mode-icon,.tag,.vnum,.medal,.stat{background:var(--gold-light);color:var(--green)}
+.instruction{background:var(--tint);border-right-color:var(--green);color:var(--ink)}
+.primary{background:var(--green);box-shadow:0 3px 0 var(--button-shadow)}
+.primary:hover:not(:disabled){background:var(--active)}
+.verse[aria-pressed=true],.none[aria-pressed=true]{background:var(--choice-bg);border-color:var(--choice-border);color:var(--choice-ink)}
+.verse[aria-pressed=true] .vnum,.verse[aria-pressed=true] .mark{color:var(--choice-ink);background:transparent}
+.progress-fill{background:var(--gold)}
+.textbutton:hover{background:var(--tint)}
+:root[data-theme="night"] .primary{color:#101b31}
+:root[data-theme="night"] .seal{color:#19243d}
+:root[data-theme="night"] .review-text,:root[data-theme="night"] .tip p,:root[data-theme="night"] .review summary{color:var(--ink)}
+:root[data-theme="night"] .review details,:root[data-theme="night"] .review .status{background:var(--tint);border-color:var(--line);color:var(--ink)}
+.stopwatch{position:relative;flex:none;width:144px;height:152px;display:grid;place-items:end center;overflow:visible;direction:ltr;--sweep:360deg;--dial-color:var(--timer-fill)}
+.stopwatch:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:41px;height:18px;background:var(--timer-outline);border-radius:6px 6px 4px 4px}
+.stopwatch:after{content:"";position:absolute;top:16px;right:9px;transform:rotate(36deg);width:14px;height:14px;background:var(--timer-outline);border-radius:3px}
+.stopwatch.urgent{--dial-color:#e34e40}
+.clock-face{position:relative;width:132px;aspect-ratio:1;border:6px solid var(--timer-outline);border-radius:50%;box-shadow:0 2px 5px #151a2a35,inset 0 0 0 2px var(--timer-outline),inset 0 0 0 6px var(--timer-face);background:conic-gradient(var(--dial-color) 0deg var(--sweep),var(--timer-face) var(--sweep) 360deg);isolation:isolate}
+.clock-ticks{position:absolute;inset:8px;border-radius:50%;background:repeating-conic-gradient(from -1.3deg,var(--timer-outline) 0deg 2.6deg,transparent 2.6deg 30deg);mask:radial-gradient(circle closest-side,transparent 0 80%,#000 82%);-webkit-mask:radial-gradient(circle closest-side,transparent 0 80%,#000 82%)}
+.clock-hand{position:absolute;left:50%;bottom:50%;height:37%;width:4px;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--sweep));background:var(--timer-outline);border-radius:4px;z-index:1}
+.clock-hand:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:var(--timer-outline);border-radius:50%}
+.clock-number{position:absolute;z-index:2;inset:auto 10% 21%;text-align:center;background:var(--timer-face);color:var(--timer-shadow);padding:0 3px;border:1px solid #242e4c33;border-radius:9px;box-shadow:0 1px 5px #242e4c19}
+.clock-number b{display:block;font-size:30px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:.5px}
+.clock-caption{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+#readingBar{justify-content:flex-start;gap:14px;padding-block:8px}
+.timer-group{display:flex;align-items:center;gap:12px;flex:none}
+.reading-controls{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+#motionBtn{margin:0}
+#game .side{top:178px}
+.psalm .verse,.psalm .none{scroll-margin-top:184px}
+body:has(#game:not([hidden])) .verse-pop{top:calc(176px + env(safe-area-inset-top,0px))}
+.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theme-option{display:flex;gap:10px;align-items:center;text-align:right;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-weight:700}
+.theme-option[aria-pressed=true]{border:2px solid var(--green);background:var(--tint);padding:12px}
+.swatches{direction:ltr;display:flex;gap:3px;flex:none}
+.swatches i{width:18px;height:23px;border-radius:5px;border:1px solid #7774}
+.theme-color{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:13px 0}
+.theme-color input{width:58px;height:42px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer}
+.room-box{margin-top:24px;border:1px solid var(--line);background:var(--tint);border-radius:15px;padding:16px}
+.room-box h3{margin-bottom:4px}
+.room-desc,.room-status,.board-note{color:var(--muted);font-size:14px;line-height:1.65}
+.room-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.room-actions button{flex:1;white-space:nowrap}
+.room-join{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.room-input{flex:1;min-width:100px;width:100%;font:inherit;font-variant-numeric:tabular-nums;text-transform:uppercase;text-align:center;letter-spacing:1.4px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;direction:ltr}
+.room-input::placeholder{letter-spacing:0;text-transform:none}
+.room-code{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:7px 0 12px}
+.room-code strong{font-size:23px;letter-spacing:2px;direction:ltr}
+.room-status{min-height:1.5em;margin-top:10px}
+.room-status[data-error=true]{color:var(--bad)}
+.board-wrap{margin:14px 0 0;overflow-x:auto}
+.board-wrap table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+.board-wrap th,.board-wrap td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.board-wrap th{font-size:13px;color:var(--muted);font-weight:750;white-space:nowrap}
+.board-wrap td:first-child{width:45px;text-align:center;font-weight:800;color:var(--green)}
+.board-wrap td:nth-child(2){word-break:break-word;min-width:90px}
+.board-wrap td:last-child{text-align:left;white-space:nowrap;font-weight:750;direction:rtl}
+.board-wrap tr.is-me{background:var(--tint-strong)}
+.board-name small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.board-finished{color:var(--good)}
+.room-result{margin:24px 0;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--tint)}
+.room-result h3{margin:0 0 4px}
+.room-result .textbutton{margin-top:10px}
+@media(max-width:820px){#game .side{top:auto}.side .room-game{grid-column:1/-1}.room-game{display:flex;align-items:center;justify-content:space-between;gap:8px}.clock-caption{display:none}}
+@media(max-width:520px){
+  .header-actions{gap:5px}.header-actions .textbutton{padding:7px 8px;font-size:12px}
+  .stopwatch{width:110px;height:116px}
+  .stopwatch:before{height:15px;width:32px}.stopwatch:after{width:12px;height:12px;top:13px;right:7px}
+  .clock-face{width:101px;border-width:5px;box-shadow:0 2px 4px #151a2a35,inset 0 0 0 2px var(--timer-outline),inset 0 0 0 5px var(--timer-face)}
+  .clock-ticks{inset:6px}.clock-number b{font-size:23px}
+  #readingBar{gap:9px;padding:6px 0;justify-content:space-between}
+  .reading-controls{gap:5px;min-width:0}
+  #readingBar .pace span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #readingBar button{padding:7px 8px;font-size:13px}
+  #game .side{top:auto}.psalm .verse,.psalm .none{scroll-margin-top:142px}
+  body:has(#game:not([hidden])) .verse-pop{top:calc(136px + env(safe-area-inset-top,0px))}
+  .theme-options{gap:7px}.theme-option{gap:6px;font-size:14px}.swatches i{width:14px;height:20px}
+  .room-box{padding:12px}.board-wrap th,.board-wrap td{padding:8px 5px}
+}
 </style>
 </head>
 <body>
@@ -69,7 +161,7 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(76px + env(safe-area-inset-top
 </div>
 <span role="status" class="sr" id="announceVerse"></span>
 
-<header class="top"><div class="wrap"><button class="brand" id="homeBtn" aria-label="العودة إلى البداية"><span class="seal" aria-hidden="true">✝</span><span>اكتشف المسيح في المزامير<span>مسابقة في مزامير الأجبية</span></span></button><button class="textbutton" id="helpBtn">طريقة اللعب</button></div></header>
+<header class="top"><div class="wrap"><button class="brand" id="homeBtn" aria-label="العودة إلى البداية"><span class="seal" aria-hidden="true">✝</span><span>اكتشف المسيح في المزامير<span>مسابقة في مزامير الأجبية</span></span></button><div class="header-actions"><button class="textbutton" id="themeBtn" type="button">الألوان</button><button class="textbutton" id="helpBtn">طريقة اللعب</button></div></div></header>
 <main class="main wrap">
 <section id="home">
 <div class="home-grid">
@@ -81,14 +173,30 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(76px + env(safe-area-inset-top
 <button class="mode" data-mode="all" aria-pressed="true"><span class="mode-icon" aria-hidden="true">☀☾</span><span class="mode-text"><span class="mode-title">الصلاتان معًا</span><span class="mode-sub">الغروب والنوم · ٩ مزامير</span></span><span class="radio-mark"></span></button>
 </div>
 <div class="player-field"><label for="playerName">اسم المتسابق</label><input id="playerName" name="playerName" type="text" maxlength="40" autocomplete="name" placeholder="اكتب اسمك هنا" required><span id="playerError" class="player-error" role="alert"></span></div>
-<button class="primary start" id="startBtn">ابدأ اللعبة</button>
+<div class="room-box" id="roomBox">
+ <h3>اللعب مع المتسابقين</h3>
+ <p class="room-desc" id="roomIntro">أنشئ غرفة أو انضم إليها لعرض النتائج بين الأجهزة. اسمك ونتيجتك سيظهران لأعضاء الغرفة. اللوحة مباشرة للمجموعات الصغيرة، ولا تبقى محفوظة بعد إغلاق صفحة المنظّم.</p>
+ <div id="roomSetup">
+  <div class="room-actions"><button type="button" class="textbutton" id="createRoom">إنشاء غرفة</button></div>
+  <div class="room-join"><input class="room-input" id="roomInput" maxlength="8" autocomplete="off" spellcheck="false" aria-label="رمز الغرفة" placeholder="رمز الغرفة"><button type="button" class="textbutton" id="joinRoom">انضمام</button></div>
+  <p class="board-note">للعب وحدك، ابدأ اللعبة مباشرة دون إنشاء غرفة.</p>
+ </div>
+ <div id="roomConnected" hidden>
+  <div class="room-code"><strong id="roomCode"></strong><button class="textbutton" id="copyRoom" type="button">نسخ رابط الدعوة</button></div>
+  <p class="board-note" id="roomMode"></p>
+  <div class="room-actions"><button type="button" class="textbutton" id="reconnectRoom" hidden>إعادة الاتصال</button><button type="button" class="textbutton" id="leaveRoom">مغادرة الغرفة</button></div>
+  <div id="homeBoard" class="board-wrap"></div>
+ </div>
+ <p class="room-status" id="roomStatus" role="status"></p>
+ </div>
+ <button class="primary start" id="startBtn">ابدأ اللعبة</button>
 </div>
 <aside class="hero"><div class="ornament" aria-hidden="true">✝</div><blockquote>«لا بد أن يتم جميع ما هو مكتوب عني في ناموس موسى والأنبياء والمزامير»</blockquote><p class="verse-ref">لوقا ٢٤ : ٤٤</p><div class="how"><h3>كيف تلعب؟</h3><ol><li>تبدأ الجولة بالمزمور ١١٦ في الغروب والصلاتين معًا، وبالمزمور ١٢٩ في صلاة النوم. ظلّل الآيات أثناء تحرّك المزامير لأعلى.</li><li>يمكنك اختيار «تخطي المزمور» دون كسب نقاط لهذا المزمور.</li><li>يمكنك إيقاف الحركة واستئنافها. يستمر عدّاد الأربع دقائق أثناء توقف الحركة.</li></ol></div></aside>
 </div><div class="note"><span class="i">i</span><p>النصوص بترجمة فان دايك وترقيم المزامير بحسب الأجبية. الأسئلة تميّز بين الاقتباسات المباشرة والإشارات التأملية.</p></div>
 </section>
 <section id="game" hidden>
 <div class="reading-bar" id="readingBar">
- <span class="timer" id="timer" role="timer" aria-live="off" aria-label="الوقت المتبقي أربع دقائق"><span>الوقت المتبقي</span><b id="timerValue">٤:٠٠</b></span>
+ <div class="timer-group"><div class="stopwatch" id="timer" role="timer" aria-live="off" aria-label="الوقت المتبقي أربع دقائق"><div class="clock-face"><div class="clock-ticks" aria-hidden="true"></div><div class="clock-hand" aria-hidden="true"></div><div class="clock-number"><b id="timerValue">٤:٠٠</b></div></div></div><span class="clock-caption">الوقت المتبقي</span></div><div class="reading-controls">
  <label class="pace"><span>السرعة</span>
   <select id="pace" aria-label="سرعة حركة المزامير">
    <option value="1" selected>1×</option>
@@ -98,7 +206,7 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(76px + env(safe-area-inset-top
   </select>
  </label>
  <button class="textbutton" id="motionBtn" type="button" aria-controls="psalmList">إيقاف الحركة</button>
-</div>
+</div></div>
 <div class="game-grid">
 <article class="game-main">
  <p class="instruction" id="instruction" tabindex="-1">ظلّل الآيات في كل مزمور. لزيادة سرعة الحركة اختر قيمة أكبر من 1× بجوار العدّاد. إيقاف الحركة لا يوقف الوقت.</p>
@@ -108,11 +216,19 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(76px + env(safe-area-inset-top
   <button class="primary" id="finishBtn" type="button">اعرض النتيجة</button>
  </div>
 </article>
-<aside class="side"><div class="panel"><span class="panel-label">نقاطك</span><div class="score" id="score">٠ <small>نقطة</small></div></div><div class="panel"><span class="panel-label">تقدمك</span><div class="progress" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><span class="game-count" id="progressText"></span><div class="dots" id="dots" aria-hidden="true"></div></div><div class="panel tip"><h3>تذكّر</h3><p>ليست كل آية نبوة مباشرة. بعض الآيات إشارات روحية أو رمزية نجد معناها في حياة السيد المسيح.</p></div></aside></div></section>
-<section id="result" hidden><div class="result-card"><div class="result-top"><div class="medal" aria-hidden="true">✝</div><p class="eyebrow">أتممت المسابقة</p><p id="resultPlayer" class="eyebrow"></p><h2 id="resultTitle">أحسنت!</h2><p id="resultMsg" class="intro" style="margin:10px auto"></p></div><div class="result-stats"><div class="stat"><b id="finalScore"></b><span>النقاط</span></div><div class="stat"><b id="finalCorrect"></b><span>مزامير صحيحة بالكامل</span></div><div class="stat"><b id="finalPercent"></b><span>النتيجة</span></div></div><button class="primary" id="restartBtn">العب مرة أخرى</button><div class="review"><h3>راجع إجاباتك</h3><div id="reviewList"></div></div></div></section>
+<aside class="side"><div class="panel"><span class="panel-label">نقاطك</span><div class="score" id="score">٠ <small>نقطة</small></div></div><div class="panel"><span class="panel-label">تقدمك</span><div class="progress" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><span class="game-count" id="progressText"></span><div class="dots" id="dots" aria-hidden="true"></div></div><div class="panel room-game" id="gameRoom" hidden><span class="panel-label">غرفة المسابقة</span><button class="textbutton" type="button" id="gameBoardBtn">ترتيب المتسابقين</button></div><div class="panel tip"><h3>تذكّر</h3><p>ليست كل آية نبوة مباشرة. بعض الآيات إشارات روحية أو رمزية نجد معناها في حياة السيد المسيح.</p></div></aside></div></section>
+<section id="result" hidden><div class="result-card"><div class="result-top"><div class="medal" aria-hidden="true">✝</div><p class="eyebrow">أتممت المسابقة</p><p id="resultPlayer" class="eyebrow"></p><h2 id="resultTitle">أحسنت!</h2><p id="resultMsg" class="intro" style="margin:10px auto"></p></div><div class="result-stats"><div class="stat"><b id="finalScore"></b><span>النقاط</span></div><div class="stat"><b id="finalCorrect"></b><span>مزامير صحيحة بالكامل</span></div><div class="stat"><b id="finalPercent"></b><span>النتيجة</span></div></div><div class="room-result" id="resultRoom" hidden><h3>نتائج المتسابقين</h3><p class="board-note" id="resultRoomNote"></p><div id="resultBoard" class="board-wrap"></div><button class="textbutton" id="resultReconnect" type="button" hidden>إعادة الاتصال</button></div><button class="primary" id="restartBtn">العب مرة أخرى</button><div class="review"><h3>راجع إجاباتك</h3><div id="reviewList"></div></div></div></section>
 </main>
 <footer class="footer"><button id="sourcesBtn">عن النصوص ومصادر الشواهد</button></footer>
-<dialog class="modal" id="help"><div class="modal-head"><h2>طريقة اللعب</h2><button class="textbutton" data-close>إغلاق</button></div><ul><li>اختر صلاة الغروب أو النوم أو الصلاتين معًا.</li><li>اضغط على الآيات التي تعتقد أنّها تحمل نبوة أو إشارة مسيانية. اضغط مرة أخرى لإلغاء التظليل.</li><li>في كل مزمور آية واحدة على الأقل تحمل نبوة أو إشارة مسيانية.</li><li>اختيار «تخطي المزمور» يلغي تظليل الآيات ويمنحك صفرًا من ١٠ لهذا المزمور. يمكنك تغيير اختيارك حتى نهاية الجولة.</li><li>لديك أربع دقائق لإكمال الجولة؛ عند انتهاء الوقت تظهر نتيجتك تلقائيًا.</li><li>تبدأ الحركة تلقائيًا من أول مزمور في الصلاة المختارة. يمكنك تغيير السرعة من القائمة بجوار العدّاد. أثناء الحركة يمكنك تمرير الصفحة بنفسك وستعود الحركة بعد لحظة. اضغط «إيقاف الحركة» للتوقف دون إيقاف الوقت، ثم «استئناف الحركة» للمتابعة من نفس المكان.</li><li>تُحفظ اختياراتك أثناء القراءة. اضغط «اعرض النتيجة» في نهاية الصفحة لمراجعة الإجابات والشواهد. كل مزمور بلا إجابة يحصل على صفر.</li><li>لكل مزمور ١٠ نقاط، وتمنح نقاطًا جزئية للاختيارات الصحيحة غير المكتملة بعد خصم الاختيارات الخاطئة.</li></ul><p>الهدف هو التعلّم والتأمل، وليس حصر كل التفسيرات الروحية للمزامير.</p><button class="primary" data-close>فهمت</button></dialog>
+<dialog class="modal" id="themeDialog"><div class="modal-head"><h2>ألوان اللعبة</h2><button class="textbutton" type="button" data-close>إغلاق</button></div><p>اختر مظهر اللعبة المناسب لك. يُحفظ اختيارك على هذا الجهاز.</p>
+ <div class="theme-options" role="group" aria-label="ألوان اللعبة">
+  <button type="button" class="theme-option" data-theme-choice="classic" aria-pressed="true"><span class="swatches" aria-hidden="true"><i style="background:#284f43"></i><i style="background:#f5e7c6"></i></span>الأخضر والذهبي</button>
+  <button type="button" class="theme-option" data-theme-choice="blue" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#225e90"></i><i style="background:#d6eaf9"></i></span>الأزرق</button>
+  <button type="button" class="theme-option" data-theme-choice="purple" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#744797"></i><i style="background:#eadcf6"></i></span>البنفسجي</button>
+  <button type="button" class="theme-option" data-theme-choice="night" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#141b2b"></i><i style="background:#f1bd72"></i></span>الليلي</button>
+ </div><label class="theme-color" for="timerColor"><span>لون المؤقت</span><input id="timerColor" type="color" value="#fe790e"></label><button type="button" class="textbutton" id="resetTheme">استعادة الألوان الأصلية</button><button type="button" class="primary" data-close>تم</button></dialog>
+ <dialog class="modal" id="boardDialog"><div class="modal-head"><h2>نتائج المتسابقين</h2><button class="textbutton" type="button" data-close>إغلاق</button></div><p id="dialogRoomNote"></p><div id="dialogBoard" class="board-wrap"></div><button type="button" class="primary" data-close>العودة للجولة</button></dialog>
+ <dialog class="modal" id="help"><div class="modal-head"><h2>طريقة اللعب</h2><button class="textbutton" data-close>إغلاق</button></div><ul><li>اختر صلاة الغروب أو النوم أو الصلاتين معًا.</li><li>اضغط على الآيات التي تعتقد أنّها تحمل نبوة أو إشارة مسيانية. اضغط مرة أخرى لإلغاء التظليل.</li><li>في كل مزمور آية واحدة على الأقل تحمل نبوة أو إشارة مسيانية.</li><li>اختيار «تخطي المزمور» يلغي تظليل الآيات ويمنحك صفرًا من ١٠ لهذا المزمور. يمكنك تغيير اختيارك حتى نهاية الجولة.</li><li>لديك أربع دقائق لإكمال الجولة؛ عند انتهاء الوقت تظهر نتيجتك تلقائيًا.</li><li>تبدأ الحركة تلقائيًا من أول مزمور في الصلاة المختارة. يمكنك تغيير السرعة من القائمة بجوار العدّاد. أثناء الحركة يمكنك تمرير الصفحة بنفسك وستعود الحركة بعد لحظة. اضغط «إيقاف الحركة» للتوقف دون إيقاف الوقت، ثم «استئناف الحركة» للمتابعة من نفس المكان.</li><li>تُحفظ اختياراتك أثناء القراءة. اضغط «اعرض النتيجة» في نهاية الصفحة لمراجعة الإجابات والشواهد. كل مزمور بلا إجابة يحصل على صفر.</li><li>لكل مزمور ١٠ نقاط، وتمنح نقاطًا جزئية للاختيارات الصحيحة غير المكتملة بعد خصم الاختيارات الخاطئة.</li><li>للمسابقة الجماعية، ينشئ المنظّم غرفة ويشارك رابطها مع المتسابقين؛ يجب بقاء صفحة المنظّم مفتوحة، وتظهر النتائج النهائية لجميع المتصلين في الغرفة.</li></ul><p>الهدف هو التعلّم والتأمل، وليس حصر كل التفسيرات الروحية للمزامير.</p><button class="primary" data-close>فهمت</button></dialog>
 <dialog class="modal" id="sources"><div class="modal-head"><h2>النصوص والشواهد</h2><button class="textbutton" data-close>إغلاق</button></div><p>المزامير بترجمة فان دايك العربية (النص الكتابي في الملكية العامة)، مرتبة بحسب الصلاتين في الأجبية، مع عرض رقم المزمور في الكتاب المقدس وأرقام آياته. قد تختلف صياغتها عن النسخة الطقسية للأجبية.</p><ul><li><a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">ترجمة فان دايك العربية</a></li><li><a href="https://doxali.org/ar/agpeya/vespers" target="_blank" rel="noopener">ترتيب مزامير صلاة الغروب</a></li><li><a href="https://coptara.org/ar/agpeya/compline" target="_blank" rel="noopener">ترتيب مزامير صلاة النوم</a></li></ul><p>مفتاح الإجابة تعليمي: الاقتباس المباشر يختلف عن الإشارة المسيانية أو التأمل الرمزي. يتضمن مفتاح الإجابة آية واحدة على الأقل لكل مزمور. يُستحسن مراجعة النص والتفسير مع خادم مختص قبل استخدام المسابقة رسميًّا.</p><button class="primary" data-close>رجوع</button></dialog>
 <script>
 // Arabic Van Dyck (public-domain historic translation); prayer boundaries use Agpeya numbering.
@@ -136,7 +252,8 @@ n(129,130,`من الأعماق صرخت إليك يا رب.|يا رب اسمع �
 8:['إشارة مسيانية','متى ١: ٢١','يتوافق وعد الفداء من الآثام مع بشارة الملاك بأن يسوع يخلص شعبه من خطاياهم.']
 }),
 n(131,132,`اذكر يا رب داود كل ذله.|كيف حلف للرب، نذر لعزيز يعقوب:|لا أدخل خيمة بيتي. لا أصعد على سرير فراشي.|لا أعطي وسنًا لعيني ولا نومًا لأجفاني،|أو أجد مقامًا للرب، مسكنًا لعزيز يعقوب.|هوذا قد سمعنا به في أفراتة. وجدناه في حقول الوعر.|لندخل إلى مساكنه. لنسجد عند موطئ قدميه.|قم يا رب إلى راحتك، أنت وتابوت عزك.|كهنتك يلبسون البر، وأتقياؤك يهتفون.|من أجل داود عبدك لا ترد وجه مسيحك.|أقسم الرب لداود بالحق، لا يرجع عنه: من ثمرة بطنك أجعل على كرسيك.|إن حفظ بنوك عهدي وشهاداتي هذه التي أعلمهم إياها، فبنوهم أيضًا إلى الأبد يجلسون على كرسيك.|لأن الرب قد اختار صهيون. اشتهاها مسكنًا له:|هذه هي راحتي إلى الأبد. ههنا أسكن لأني اشتهيتها.|طعامها أبارك بركة. مساكينها أشبع خبزًا.|كهنتها ألبس خلاصًا، وأتقياؤها يهتفون هتافًا.|هناك أنبت قرنًا لداود. رتبت سراجًا لمسيحي.|أعداءه ألبس خزيًا وعليه يزهر إكليله.`,{
-11:['وعد مسياني','أعمال الرسل ٢: ٣٠؛ لوقا ١: ٣٢–٣٣','ربط بطرس وعد الله لداود بثمرة نسله بقيامة المسيح، وذكر الملاك أن يسوع يرث كرسي داود.'],
+6:['إشارة مسيانية','ميخا ٥: ٢؛ متى ٢: ١–٦','أفراتة اسم مرتبط ببيت لحم، موضع ميلاد السيد المسيح. والسياق الأصلي للمزمور يتحدث عن البحث عن تابوت العهد؛ لذلك تُعد قراءة الآية إشارة مسيانية تأملية وليست اقتباسًا نبويًا مباشرًا.'],
+ 11:['وعد مسياني','أعمال الرسل ٢: ٣٠؛ لوقا ١: ٣٢–٣٣','ربط بطرس وعد الله لداود بثمرة نسله بقيامة المسيح، وذكر الملاك أن يسوع يرث كرسي داود.'],
 17:['إشارة مسيانية','لوقا ١: ٦٩','يظهر تعبير قرن الخلاص من بيت داود في تسبحة زكريا إشارة إلى المخلص.']
 }),
 n(140,141,`يا رب إليك صرخت. أسرع إلي. أصغ إلى صوتي عندما أصرخ إليك.|لتستقم صلاتي كالبخور قدامك. ليكن رفع يدي كذبيحة مسائية.|اجعل يا رب حارسًا لفمي. احفظ باب شفتي.|لا تمل قلبي إلى أمر رديء، لأتعلل بعلل الشر مع أناس فاعلي الإثم، ولا آكل من نفائسهم.|ليضربني الصديق فرحمة، وليوبخني فزيت للرأس. لا يأبى رأسي. لأن صلاتي بعد في مصائبهم.|قد انطرح قضاتهم من على الصخرة، وسمعوا كلماتي لأنها لذيذة.|كمن يفلح ويشق الأرض، تبددت عظامنا عند فم الهاوية.|لأنه إليك يا سيد يا رب عيناي. بك احتميت. لا تفرغ نفسي.|احفظني من الفخ الذي قد نصبوه لي، ومن أشراك فاعلي الإثم.|ليسقط الأشرار في مصايدهم حتى أنجو أنا بالكلية.`,{
@@ -163,7 +280,7 @@ const GAME_DURATION_MS=240000;
 const views=['home','game','result'];
 function show(v){
  if(v!=='game'){stopTimer();setMotion(false);}
- if(v==='home')selectMode('all');
+ if(v==='home')selectMode(room?.mode||'all');
  dismissVersePop();
  views.forEach(id=>$(id).hidden=id!==v);
  if(v!=='game')window.scrollTo({top:0,behavior:'instant'});
@@ -173,13 +290,13 @@ $('helpBtn').onclick=()=>modal('help');$('sourcesBtn').onclick=()=>modal('source
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
 function selectMode(value){
- mode=value;
- document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ mode=room?.mode||value;
+ document.querySelectorAll('.mode').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);b.disabled=!!room;});
 }
 document.querySelectorAll('.mode').forEach(btn=>btn.onclick=()=>selectMode(btn.dataset.mode));
-$('homeBtn').onclick=()=>{if(!$('game').hidden && !confirm('هل تريد العودة إلى البداية؟ ستفقد تقدم الجولة الحالية.'))return;show('home')};
-function start(){const name=$('playerName').value.trim();if(!name){$('playerError').textContent='من فضلك اكتب اسم المتسابق قبل بدء المسابقة.';$('playerName').focus();return;}playerName=name;$('playerError').textContent='';queue=PSALMS.filter(p=>mode==='all'||p.prayer===mode);responses=queue.map(q=>({q,selected:new Set(),skipped:false}));
- results=[];score=0;show('game');renderPsalms();
+$('homeBtn').onclick=()=>{if(!$('game').hidden){if(!confirm('هل تريد العودة إلى البداية؟ ستفقد تقدم الجولة الحالية.'))return;publishLocalRecord('abandoned');}show('home')};
+function start(){if(room&&room.state!=='connected'){setRoomStatus('اتصل بالغرفة أولًا أو غادرها للعب الفردي.',true);return;}const name=$('playerName').value.trim();if(!name){$('playerError').textContent='من فضلك اكتب اسم المتسابق قبل بدء المسابقة.';$('playerName').focus();return;}playerName=name;$('playerError').textContent='';queue=PSALMS.filter(p=>mode==='all'||p.prayer===mode);responses=queue.map(q=>({q,selected:new Set(),skipped:false}));
+ results=[];score=0;publishLocalRecord('playing');show('game');renderPsalms();
  const list=$('psalmList'), title=list.querySelector('h2');
  title.tabIndex=-1;
  title.focus({preventScroll:true});
@@ -189,9 +306,9 @@ function start(){const name=$('playerName').value.trim();if(!name){$('playerErro
  startTimer();
  setMotion(true);
 }
-$('startBtn').onclick=start;$('playerName').addEventListener('input',()=>{if($('playerName').value.trim())$('playerError').textContent='';});$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();start();}});$('restartBtn').onclick=()=>{$('playerName').value='';$('playerError').textContent='';playerName='';show('home');$('playerName').focus({preventScroll:true});};
+$('startBtn').onclick=start;$('playerName').addEventListener('input',()=>{if($('playerName').value.trim())$('playerError').textContent='';});$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();start();}});$('restartBtn').onclick=()=>{if(!room){$('playerName').value='';playerName='';}$('playerError').textContent='';show('home');$('playerName').focus({preventScroll:true});};
 function stopTimer(){if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null;}}
-function updateTimer(){const remaining=Math.max(0,timerDeadline-Date.now());const seconds=Math.ceil(remaining/1000);const minutes=Math.floor(seconds/60),rest=seconds%60;$('timerValue').textContent=num(minutes)+':'+num(rest).padStart(2,'٠');$('timer').classList.toggle('urgent',seconds<=30);$('timer').setAttribute('aria-label','الوقت المتبقي '+num(minutes)+' دقيقة و'+num(rest)+' ثانية');if(remaining<=0){stopTimer();finish(true);}}
+function updateTimer(){const remaining=Math.max(0,timerDeadline-Date.now());const seconds=Math.ceil(remaining/1000);const minutes=Math.floor(seconds/60),rest=seconds%60;$('timerValue').textContent=num(minutes)+':'+num(rest).padStart(2,'٠');$('timer').style.setProperty('--sweep',(remaining/GAME_DURATION_MS*360)+'deg');$('timer').classList.toggle('urgent',seconds<=30);$('timer').setAttribute('aria-label','الوقت المتبقي '+num(minutes)+' دقيقة و'+num(rest)+' ثانية');if(remaining<=0){stopTimer();finish(true);}}
 function startTimer(){stopTimer();timerExpired=false;timerDeadline=Date.now()+GAME_DURATION_MS;updateTimer();timerInterval=setInterval(updateTimer,250);}
 const el=(name,cls,txt)=>{const e=document.createElement(name);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
 function sprinkle(container){
@@ -258,7 +375,7 @@ function advanceReading(){
  if(!moving)return;
  const now=performance.now(), elapsed=now-lastTick;
  lastTick=now;
- if(document.hidden||$('help').open||$('sources').open||now<manualUntil)return;
+ if(document.hidden||document.querySelector('dialog[open]')||now<manualUntil)return;
  const remaining=$('finishActions').getBoundingClientRect().bottom+36-window.innerHeight;
  if(remaining<=1){setMotion(false);return;}
  fraction+=speed*Number($('pace').value)*Math.min(elapsed,1000)/1000;
@@ -345,6 +462,7 @@ function finish(timeUp=false){
  if($('game').hidden)return;
  timerExpired=timeUp;show('result');$('resultPlayer').textContent='المتسابق: '+playerName;
  const perfect=results.filter(r=>r.perfect).length,pct=Math.round(score/(queue.length*10)*100);
+ publishLocalRecord('finished');
  $('resultTitle').textContent=timeUp?'انتهى الوقت':pct===100?'ممتاز!':pct>=70?'أحسنت!':'شكرًا لاجتهادك!';
  const answered=results.filter(r=>r.chosen.length).length, skipped=results.filter(r=>r.skipped).length;
  $('resultMsg').textContent=(timeUp?'انتهت الدقائق الأربع. ':'')+'مزامير أجبت عنها: '+num(answered)+' · تخطّيتها: '+num(skipped)+' · بلا إجابة: '+num(queue.length-answered-skipped);
@@ -358,5 +476,280 @@ function finish(timeUp=false){
  });
 }
 
+
+// Personal appearance is local to this browser.
+const themeDefaults={classic:'#fe790e',blue:'#3498e5',purple:'#a263d0',night:'#f6ae48'};
+let activeTheme='classic',customTimerColor='';
+try{const saved=JSON.parse(localStorage.getItem('psalms-theme-v1')||'{}');if(Object.prototype.hasOwnProperty.call(themeDefaults,saved.theme))activeTheme=saved.theme;if(/^#[0-9a-f]{6}$/i.test(saved.color||''))customTimerColor=saved.color;}catch{}
+function applyTheme(){
+ const root=document.documentElement;
+ root.dataset.theme=activeTheme;
+ if(customTimerColor)root.style.setProperty('--timer-fill',customTimerColor);else root.style.removeProperty('--timer-fill');
+ $('timerColor').value=customTimerColor||themeDefaults[activeTheme];
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeChoice===activeTheme));
+ document.querySelector('meta[name=theme-color]').setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim());
+ try{localStorage.setItem('psalms-theme-v1',JSON.stringify({theme:activeTheme,color:customTimerColor}));}catch{}
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{activeTheme=b.dataset.themeChoice;customTimerColor='';applyTheme();});
+$('timerColor').oninput=e=>{customTimerColor=e.target.value;applyTheme();};
+$('resetTheme').onclick=()=>{activeTheme='classic';customTimerColor='';applyTheme();};
+$('themeBtn').onclick=()=>modal('themeDialog');
+$('gameBoardBtn').onclick=()=>modal('boardDialog');
+applyTheme();
+
+// Live, in-memory rooms. PeerJS handles signaling; only the room members exchange names/results.
+// The host page must remain open. It is the authority for the room's mode and roster.
+const ROOM_PREFIX='psalms-prophecies-v2-',ROOM_MODES=['all','الغروب','النوم'];
+const ROOM_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let room=null,peerLoader=null;
+function randomToken(length){
+ const bytes=new Uint8Array(length);crypto.getRandomValues(bytes);
+ return Array.from(bytes,b=>ROOM_ALPHABET[b%ROOM_ALPHABET.length]).join('');
+}
+const contestantId=randomToken(24);
+function roomCode(value){return String(value||'').trim().toUpperCase();}
+function validRoomCode(code){return /^[A-HJ-NP-Z2-9]{8}$/.test(code);}
+function labelMode(m){return m==='all'?'الصلاتان معًا':'صلاة '+m;}
+function maxForMode(m){return PSALMS.filter(p=>m==='all'||p.prayer===m).length*10;}
+function setRoomStatus(message,error=false){$('roomStatus').textContent=message;$('roomStatus').dataset.error=String(error);}
+function loadPeer(){
+ if(typeof window.Peer==='function')return Promise.resolve(window.Peer);
+ if(peerLoader)return peerLoader;
+ peerLoader=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';script.async=true;
+  let done=false;
+  const timer=setTimeout(()=>complete(false),12000);
+  function complete(ok){if(done)return;done=true;clearTimeout(timer);if(ok&&typeof window.Peer==='function')resolve(window.Peer);else{script.remove();peerLoader=null;reject(new Error('تعذّر تحميل خدمة الاتصال.'));}}
+  script.onload=()=>complete(true);script.onerror=()=>complete(false);
+  document.head.append(script);
+ });
+ return peerLoader;
+}
+function makeRoom(role,code,roomMode){
+ return {role,code,mode:roomMode,state:'connecting',message:'جاري الاتصال بالغرفة…',error:false,peer:null,hostConn:null,connections:new Map(),members:new Map(),board:[],record:null,timeout:null,attempt:0};
+}
+function modeLock(){selectMode(room?.mode||mode);}
+function setConnectionState(r,state,message,error=false){
+ if(room!==r)return;
+ r.state=state;r.message=message;r.error=error;syncRoom();
+}
+function syncRoom(){
+ const active=!!room;
+ $('roomSetup').hidden=active;
+ $('roomConnected').hidden=!active;
+ $('gameRoom').hidden=$('resultRoom').hidden=!active;
+ $('startBtn').disabled=active&&room.state!=='connected';
+ $('createRoom').disabled=false;$('joinRoom').disabled=false;
+ modeLock();
+ if(!active){setRoomStatus('');return;}
+ $('roomCode').textContent=room.code;
+ $('roomMode').textContent=(room.mode?'الصلاة: '+labelMode(room.mode)+' · ':'')+(room.role==='host'?'أنت المنظّم. أبقِ هذه الصفحة مفتوحة طوال المسابقة.':'يمكنك بدء الجولة بعد الاتصال. يجب أن تبقى صفحة المنظّم مفتوحة.');
+ $('copyRoom').disabled=room.state!=='connected';
+ $('reconnectRoom').hidden=$('resultReconnect').hidden=room.state!=='disconnected';
+ setRoomStatus(room.message,room.error);
+ $('resultRoomNote').textContent='الغرفة '+room.code+' · '+room.message;
+ $('dialogRoomNote').textContent='الغرفة '+room.code+' · '+room.message;
+ renderBoards();
+}
+function requireName(){
+ const input=$('playerName'),name=input.value.trim();
+ if(!name){$('playerError').textContent='من فضلك اكتب اسم المتسابق أولًا.';input.focus();return '';}
+ return name.slice(0,40);
+}
+function cleanRecord(value,m){
+ if(!value||typeof value.name!=='string')return null;
+ const name=value.name.trim().slice(0,40);
+ const state=value.state;
+ if(!name||!['ready','playing','finished','abandoned'].includes(state))return null;
+ const max=maxForMode(m),n=Number(value.score);
+ if(state==='finished'&&(!Number.isInteger(n)||n<0||n>max))return null;
+ return {name,state,score:state==='finished'?n:null};
+}
+function wireSend(conn,msg){try{if(conn?.open){conn.send(msg);return true;}}catch{}return false;}
+function closePeer(r){
+ clearTimeout(r.timeout);r.attempt++;
+ const peer=r.peer;r.peer=null;r.hostConn=null;
+ r.connections.clear();
+ try{peer?.destroy();}catch{}
+}
+function failRoom(r,attempt,message){
+ if(room!==r||r.attempt!==attempt)return;
+ closePeer(r);setConnectionState(r,'disconnected',message,true);
+}
+function rowsFor(r){
+ return [...r.members.entries()].map(([id,value])=>({id,...value}));
+}
+function broadcast(r){
+ if(room!==r||r.role!=='host')return;
+ r.board=rowsFor(r);
+ const data={type:'snapshot',mode:r.mode,rows:r.board};
+ for(const conn of r.connections.values())wireSend(conn,data);
+ renderBoards();
+}
+function renderBoards(){
+ if(!room)return;
+ const r=room,max=r.mode?maxForMode(r.mode):0;
+ const rows=r.board.slice().sort((a,b)=>{
+  const af=a.state==='finished',bf=b.state==='finished';
+  if(af!==bf)return af?-1:1;
+  if(af&&a.score!==b.score)return b.score-a.score;
+  return a.name.localeCompare(b.name,'ar');
+ });
+ for(const id of ['homeBoard','resultBoard','dialogBoard']){
+  const box=$(id);box.replaceChildren();
+  if(!rows.length){box.append(el('p','board-note','لم يسجّل أي متسابق حتى الآن.'));continue;}
+  const table=el('table'),head=el('thead'),tr=el('tr');
+  for(const name of ['المركز','المتسابق','النتيجة']){const h=el('th','',name);h.scope='col';tr.append(h);}
+  head.append(tr);table.append(head);
+  const body=el('tbody');
+  let previous=null,rank=0;
+  rows.forEach((row,index)=>{
+   const line=el('tr'),finished=row.state==='finished';
+   if(row.id===contestantId)line.classList.add('is-me');
+   if(finished&&row.score!==previous){rank=index+1;previous=row.score;}
+   const who=el('td','board-name',(row.name||'متسابق')+(row.id===contestantId?' (أنت)':''));
+   const label={ready:'مستعد',playing:'يلعب الآن',finished:'أنهى الجولة',abandoned:'لم يكمل الجولة'}[row.state];
+   who.append(el('small','',label+(row.online===false?' · غير متصل':'')));
+   const result=finished?num(row.score)+' / '+num(max):'—';
+   line.append(el('td','',finished?num(rank):'—'),who,el('td',finished?'board-finished':'',result));body.append(line);
+  });
+  table.append(body);box.append(table);
+ }
+}
+function publishLocalRecord(state){
+ const r=room;if(!r)return;
+ const name=(state==='ready'?$('playerName').value:playerName||$('playerName').value).trim().slice(0,40);if(!name)return;
+ r.record={name,state,score:state==='finished'?score:null};
+ if(r.role==='host'){
+  r.members.set(contestantId,{...r.record,online:true});broadcast(r);
+ }else if(r.state==='connected'){
+  wireSend(r.hostConn,{type:'record',record:r.record});
+ }
+}
+function acceptGuest(r,conn,attempt){
+ let id=null;
+ function current(){return room===r&&r.attempt===attempt;}
+ conn.on('data',data=>{
+  if(!current()||!data||typeof data!=='object')return;
+  if(data.type==='hello'&&!id){
+   if(typeof data.id!=='string'||!(/^[A-HJ-NP-Z2-9]{24}$/).test(data.id)||data.id===contestantId){conn.close();return;}
+   const record=cleanRecord(data.record,r.mode);
+   if(!record){conn.close();return;}
+   id=data.id;
+   const old=r.connections.get(id);
+   r.connections.set(id,conn);
+   if(old&&old!==conn)try{old.close();}catch{}
+   r.members.set(id,{...record,online:true});
+   broadcast(r);
+  }else if(data.type==='record'&&id&&r.connections.get(id)===conn){
+   const record=cleanRecord(data.record,r.mode);
+   if(record){r.members.set(id,{...record,online:true});broadcast(r);}
+  }
+ });
+ function lost(){
+  if(!current()||!id||r.connections.get(id)!==conn)return;
+  r.connections.delete(id);
+  const item=r.members.get(id);
+  if(item)r.members.set(id,{...item,online:false});
+  broadcast(r);
+ }
+ conn.on('close',lost);conn.on('error',lost);
+}
+function receiveSnapshot(r,data,conn,attempt){
+ if(room!==r||r.attempt!==attempt||r.hostConn!==conn||!data||data.type!=='snapshot'||!ROOM_MODES.includes(data.mode)||!Array.isArray(data.rows))return;
+ // A snapshot from our room host contains only score metadata (no answers).
+ r.mode=data.mode;
+ r.board=data.rows.slice(0,500).flatMap(row=>{
+  if(typeof row?.id!=='string')return [];
+  const rec=cleanRecord(row,r.mode);
+  return rec?[{id:row.id,...rec,online:row.online!==false}]:[];
+ });
+ clearTimeout(r.timeout);
+ setConnectionState(r,'connected','متصل بالغرفة — النتائج تتحدّث تلقائيًا.');
+}
+async function connectRoom(r){
+ if(room!==r)return;
+ closePeer(r);
+ if(r.role==='host'){
+  for(const [id,item] of r.members)r.members.set(id,{...item,online:id===contestantId});
+  r.board=rowsFor(r);
+ }
+ const attempt=r.attempt;
+ setConnectionState(r,'connecting','جاري الاتصال…');
+ try{
+  const Peer=await loadPeer();
+  if(room!==r||r.attempt!==attempt)return;
+  const peer=r.role==='host'?new Peer(ROOM_PREFIX+r.code,{debug:0}):new Peer({debug:0});
+  r.peer=peer;
+  r.timeout=setTimeout(()=>failRoom(r,attempt,'تعذّر الاتصال. تأكد أن المنظّم فتح الغرفة وأن الإنترنت يعمل، ثم أعد المحاولة.'),22000);
+  const current=()=>room===r&&r.attempt===attempt;
+  peer.on('error',err=>{
+   if(!current())return;
+   if(r.state==='connected'&&err?.type!=='unavailable-id'){
+    if(r.role==='host'&&peer.disconnected&&!peer.destroyed){try{peer.reconnect();}catch{}}
+    return;
+   }
+   failRoom(r,attempt,err?.type==='peer-unavailable'?'لم نجد الغرفة. تأكد من الرمز وأن صفحة المنظّم مفتوحة.':err?.type==='unavailable-id'?'رمز الغرفة مستخدم. غادر الغرفة وأنشئ غرفة جديدة.':'تعذّر الاتصال. أعد المحاولة أو العب بشكل فردي.');
+  });
+  peer.on('disconnected',()=>{if(current()&&!peer.destroyed)try{peer.reconnect();}catch{}});
+  if(r.role==='host'){
+   peer.on('connection',conn=>{if(current())acceptGuest(r,conn,attempt);else conn.close();});
+   peer.on('open',()=>{
+    if(!current())return;
+    clearTimeout(r.timeout);
+    setConnectionState(r,'connected','الغرفة مفتوحة. شارك الرابط مع المتسابقين.');
+    broadcast(r);
+   });
+  }else{
+   peer.on('open',()=>{
+    if(!current()||r.hostConn)return;
+    const conn=peer.connect(ROOM_PREFIX+r.code,{reliable:true,serialization:'json'});
+    r.hostConn=conn;
+    conn.on('data',data=>receiveSnapshot(r,data,conn,attempt));
+    conn.on('open',()=>{if(current())wireSend(conn,{type:'hello',id:contestantId,record:r.record});});
+    const lost=()=>{if(current())failRoom(r,attempt,'انقطع الاتصال بالمنظّم. أعد الاتصال لإرسال نتيجتك أو تحديث لوحة النتائج.');};
+    conn.on('close',lost);conn.on('error',lost);
+   });
+  }
+ }catch{
+  failRoom(r,attempt,'تعذّر تحميل خدمة الاتصال. تحقق من الإنترنت ثم أعد المحاولة.');
+ }
+}
+$('createRoom').onclick=()=>{
+ if(room)return;
+ const r=makeRoom('host',randomToken(8),mode);
+ room=r;
+ const name=$('playerName').value.trim().slice(0,40);
+ if(name){r.record={name,state:'ready',score:null};r.members.set(contestantId,{...r.record,online:true});}
+ connectRoom(r);
+};
+function joinRoom(){
+ if(room)return;
+ const code=roomCode($('roomInput').value);
+ if(!validRoomCode(code)){setRoomStatus('اكتب رمز الغرفة المكوّن من ٨ حروف وأرقام.',true);$('roomInput').focus();return;}
+ const name=requireName();if(!name)return;
+ const r=makeRoom('guest',code,null);r.record={name,state:'ready',score:null};room=r;
+ connectRoom(r);
+}
+$('joinRoom').onclick=joinRoom;
+$('roomInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom();}});
+$('reconnectRoom').onclick=$('resultReconnect').onclick=()=>{if(room&&room.state==='disconnected')connectRoom(room);};
+$('leaveRoom').onclick=()=>{
+ if(!room)return;
+ if(!confirm(room.role==='host'?'مغادرة المنظّم ستغلق الغرفة وتفقد لوحة النتائج لدى المنظّم. هل تريد المتابعة؟':'هل تريد مغادرة الغرفة؟'))return;
+ const r=room;room=null;closePeer(r);
+ const url=new URL(location.href);url.searchParams.delete('room');history.replaceState(null,'',url.href);
+ $('roomInput').value='';syncRoom();
+};
+$('copyRoom').onclick=async()=>{
+ if(!room||room.state!=='connected')return;
+ const url=new URL(location.href);url.searchParams.set('room',room.code);
+ try{await navigator.clipboard.writeText(url.href);setRoomStatus('تم نسخ رابط الدعوة.');}
+ catch{prompt('انسخ رابط الدعوة:',url.href);}
+};
+const invitation=roomCode(new URLSearchParams(location.search).get('room'));
+if(validRoomCode(invitation)){$('roomInput').value=invitation;setRoomStatus('دعوة إلى الغرفة '+invitation+' — اكتب اسمك واضغط انضمام.');}
+
 </script>
 </body></html>
+
