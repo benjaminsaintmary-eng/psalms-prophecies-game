@@ -149,6 +149,7 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(176px + env(safe-area-inset-to
   .theme-options{gap:7px}.theme-option{gap:6px;font-size:14px}.swatches i{width:14px;height:20px}
   .room-box{padding:12px}.board-wrap th,.board-wrap td{padding:8px 5px}
 }
+.watch-room{margin-top:9px;width:100%}.room-code strong{font-size:clamp(18px,4vw,23px);overflow-wrap:anywhere}.board-wrap td:last-child{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -175,16 +176,16 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(176px + env(safe-area-inset-to
 <div class="player-field"><label for="playerName">اسم المتسابق</label><input id="playerName" name="playerName" type="text" maxlength="40" autocomplete="name" placeholder="اكتب اسمك هنا" required><span id="playerError" class="player-error" role="alert"></span></div>
 <div class="room-box" id="roomBox">
  <h3>اللعب مع المتسابقين</h3>
- <p class="room-desc" id="roomIntro">أنشئ غرفة أو انضم إليها لعرض النتائج بين الأجهزة. اسمك ونتيجتك سيظهران لأعضاء الغرفة. اللوحة مباشرة للمجموعات الصغيرة، ولا تبقى محفوظة بعد إغلاق صفحة المنظّم.</p>
+ <p class="room-desc" id="roomIntro">أنشئ غرفة أو انضم إليها لمشاركة النتائج بين الأجهزة. اسمك ودرجتك يظهران لمن لديه رمز الغرفة، وتبقى النتائج محفوظة لمدة ٣٠ يومًا حتى لو أغلق المنظّم صفحته.</p>
  <div id="roomSetup">
   <div class="room-actions"><button type="button" class="textbutton" id="createRoom">إنشاء غرفة</button></div>
-  <div class="room-join"><input class="room-input" id="roomInput" maxlength="8" autocomplete="off" spellcheck="false" aria-label="رمز الغرفة" placeholder="رمز الغرفة"><button type="button" class="textbutton" id="joinRoom">انضمام</button></div>
+  <div class="room-join"><input class="room-input" id="roomInput" maxlength="12" autocomplete="off" spellcheck="false" aria-label="رمز الغرفة" placeholder="رمز الغرفة"><button type="button" class="textbutton" id="joinRoom">انضمام</button></div><button type="button" class="textbutton watch-room" id="watchRoom">عرض النتائج فقط</button>
   <p class="board-note">للعب وحدك، ابدأ اللعبة مباشرة دون إنشاء غرفة.</p>
  </div>
  <div id="roomConnected" hidden>
   <div class="room-code"><strong id="roomCode"></strong><button class="textbutton" id="copyRoom" type="button">نسخ رابط الدعوة</button></div>
   <p class="board-note" id="roomMode"></p>
-  <div class="room-actions"><button type="button" class="textbutton" id="reconnectRoom" hidden>إعادة الاتصال</button><button type="button" class="textbutton" id="leaveRoom">مغادرة الغرفة</button></div>
+  <div class="room-actions"><button type="button" class="textbutton" id="joinAsPlayer" hidden>انضم كمتسابق</button><button type="button" class="textbutton" id="reconnectRoom" hidden>إعادة الاتصال</button><button type="button" class="textbutton" id="leaveRoom">مغادرة الغرفة</button></div>
   <div id="homeBoard" class="board-wrap"></div>
  </div>
  <p class="room-status" id="roomStatus" role="status"></p>
@@ -228,7 +229,7 @@ body:has(#game:not([hidden])) .verse-pop{top:calc(176px + env(safe-area-inset-to
   <button type="button" class="theme-option" data-theme-choice="night" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#141b2b"></i><i style="background:#f1bd72"></i></span>الليلي</button>
  </div><label class="theme-color" for="timerColor"><span>لون المؤقت</span><input id="timerColor" type="color" value="#fe790e"></label><button type="button" class="textbutton" id="resetTheme">استعادة الألوان الأصلية</button><button type="button" class="primary" data-close>تم</button></dialog>
  <dialog class="modal" id="boardDialog"><div class="modal-head"><h2>نتائج المتسابقين</h2><button class="textbutton" type="button" data-close>إغلاق</button></div><p id="dialogRoomNote"></p><div id="dialogBoard" class="board-wrap"></div><button type="button" class="primary" data-close>العودة للجولة</button></dialog>
- <dialog class="modal" id="help"><div class="modal-head"><h2>طريقة اللعب</h2><button class="textbutton" data-close>إغلاق</button></div><ul><li>اختر صلاة الغروب أو النوم أو الصلاتين معًا.</li><li>اضغط على الآيات التي تعتقد أنّها تحمل نبوة أو إشارة مسيانية. اضغط مرة أخرى لإلغاء التظليل.</li><li>في كل مزمور آية واحدة على الأقل تحمل نبوة أو إشارة مسيانية.</li><li>اختيار «تخطي المزمور» يلغي تظليل الآيات ويمنحك صفرًا من ١٠ لهذا المزمور. يمكنك تغيير اختيارك حتى نهاية الجولة.</li><li>لديك أربع دقائق لإكمال الجولة؛ عند انتهاء الوقت تظهر نتيجتك تلقائيًا.</li><li>تبدأ الحركة تلقائيًا من أول مزمور في الصلاة المختارة. يمكنك تغيير السرعة من القائمة بجوار العدّاد. أثناء الحركة يمكنك تمرير الصفحة بنفسك وستعود الحركة بعد لحظة. اضغط «إيقاف الحركة» للتوقف دون إيقاف الوقت، ثم «استئناف الحركة» للمتابعة من نفس المكان.</li><li>تُحفظ اختياراتك أثناء القراءة. اضغط «اعرض النتيجة» في نهاية الصفحة لمراجعة الإجابات والشواهد. كل مزمور بلا إجابة يحصل على صفر.</li><li>لكل مزمور ١٠ نقاط، وتمنح نقاطًا جزئية للاختيارات الصحيحة غير المكتملة بعد خصم الاختيارات الخاطئة.</li><li>للمسابقة الجماعية، ينشئ المنظّم غرفة ويشارك رابطها مع المتسابقين؛ يجب بقاء صفحة المنظّم مفتوحة، وتظهر النتائج النهائية لجميع المتصلين في الغرفة.</li></ul><p>الهدف هو التعلّم والتأمل، وليس حصر كل التفسيرات الروحية للمزامير.</p><button class="primary" data-close>فهمت</button></dialog>
+ <dialog class="modal" id="help"><div class="modal-head"><h2>طريقة اللعب</h2><button class="textbutton" data-close>إغلاق</button></div><ul><li>اختر صلاة الغروب أو النوم أو الصلاتين معًا.</li><li>اضغط على الآيات التي تعتقد أنّها تحمل نبوة أو إشارة مسيانية. اضغط مرة أخرى لإلغاء التظليل.</li><li>في كل مزمور آية واحدة على الأقل تحمل نبوة أو إشارة مسيانية.</li><li>اختيار «تخطي المزمور» يلغي تظليل الآيات ويمنحك صفرًا من ١٠ لهذا المزمور. يمكنك تغيير اختيارك حتى نهاية الجولة.</li><li>لديك أربع دقائق لإكمال الجولة؛ عند انتهاء الوقت تظهر نتيجتك تلقائيًا.</li><li>تبدأ الحركة تلقائيًا من أول مزمور في الصلاة المختارة. يمكنك تغيير السرعة من القائمة بجوار العدّاد. أثناء الحركة يمكنك تمرير الصفحة بنفسك وستعود الحركة بعد لحظة. اضغط «إيقاف الحركة» للتوقف دون إيقاف الوقت، ثم «استئناف الحركة» للمتابعة من نفس المكان.</li><li>تُحفظ اختياراتك أثناء القراءة. اضغط «اعرض النتيجة» في نهاية الصفحة لمراجعة الإجابات والشواهد. كل مزمور بلا إجابة يحصل على صفر.</li><li>لكل مزمور ١٠ نقاط، وتمنح نقاطًا جزئية للاختيارات الصحيحة غير المكتملة بعد خصم الاختيارات الخاطئة.</li><li>للمسابقة الجماعية، ينشئ المنظّم غرفة ويشارك رابطها مع المتسابقين. تظهر النتائج النهائية للجميع، وتُحفظ ٣٠ يومًا حتى عند إغلاق صفحة المنظّم. يمكنك أيضًا فتح الغرفة وعرض النتائج فقط.</li></ul><p>الهدف هو التعلّم والتأمل، وليس حصر كل التفسيرات الروحية للمزامير.</p><button class="primary" data-close>فهمت</button></dialog>
 <dialog class="modal" id="sources"><div class="modal-head"><h2>النصوص والشواهد</h2><button class="textbutton" data-close>إغلاق</button></div><p>المزامير بترجمة فان دايك العربية (النص الكتابي في الملكية العامة)، مرتبة بحسب الصلاتين في الأجبية، مع عرض رقم المزمور في الكتاب المقدس وأرقام آياته. قد تختلف صياغتها عن النسخة الطقسية للأجبية.</p><ul><li><a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">ترجمة فان دايك العربية</a></li><li><a href="https://doxali.org/ar/agpeya/vespers" target="_blank" rel="noopener">ترتيب مزامير صلاة الغروب</a></li><li><a href="https://coptara.org/ar/agpeya/compline" target="_blank" rel="noopener">ترتيب مزامير صلاة النوم</a></li></ul><p>مفتاح الإجابة تعليمي: الاقتباس المباشر يختلف عن الإشارة المسيانية أو التأمل الرمزي. يتضمن مفتاح الإجابة آية واحدة على الأقل لكل مزمور. يُستحسن مراجعة النص والتفسير مع خادم مختص قبل استخدام المسابقة رسميًّا.</p><button class="primary" data-close>رجوع</button></dialog>
 <script>
 // Arabic Van Dyck (public-domain historic translation); prayer boundaries use Agpeya numbering.
@@ -295,7 +296,7 @@ function selectMode(value){
 }
 document.querySelectorAll('.mode').forEach(btn=>btn.onclick=()=>selectMode(btn.dataset.mode));
 $('homeBtn').onclick=()=>{if(!$('game').hidden){if(!confirm('هل تريد العودة إلى البداية؟ ستفقد تقدم الجولة الحالية.'))return;publishLocalRecord('abandoned');}show('home')};
-function start(){if(room&&room.state!=='connected'){setRoomStatus('اتصل بالغرفة أولًا أو غادرها للعب الفردي.',true);return;}const name=$('playerName').value.trim();if(!name){$('playerError').textContent='من فضلك اكتب اسم المتسابق قبل بدء المسابقة.';$('playerName').focus();return;}playerName=name;$('playerError').textContent='';queue=PSALMS.filter(p=>mode==='all'||p.prayer===mode);responses=queue.map(q=>({q,selected:new Set(),skipped:false}));
+function start(){if(room&&(room.state!=='connected'||!room.session)){setRoomStatus('اتصل بالغرفة وانضم كمتسابق أولًا، أو غادرها للعب الفردي.',true);return;}const name=$('playerName').value.trim();if(!name){$('playerError').textContent='من فضلك اكتب اسم المتسابق قبل بدء المسابقة.';$('playerName').focus();return;}playerName=name;$('playerError').textContent='';queue=PSALMS.filter(p=>mode==='all'||p.prayer===mode);responses=queue.map(q=>({q,selected:new Set(),skipped:false}));
  results=[];score=0;publishLocalRecord('playing');show('game');renderPsalms();
  const list=$('psalmList'), title=list.querySelector('h2');
  title.tabIndex=-1;
@@ -497,93 +498,86 @@ $('themeBtn').onclick=()=>modal('themeDialog');
 $('gameBoardBtn').onclick=()=>modal('boardDialog');
 applyTheme();
 
-// Live, in-memory rooms. PeerJS handles signaling; only the room members exchange names/results.
-// The host page must remain open. It is the authority for the room's mode and roster.
-const ROOM_PREFIX='psalms-prophecies-v2-',ROOM_MODES=['all','الغروب','النوم'];
-const ROOM_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-let room=null,peerLoader=null;
-function randomToken(length){
- const bytes=new Uint8Array(length);crypto.getRandomValues(bytes);
- return Array.from(bytes,b=>ROOM_ALPHABET[b%ROOM_ALPHABET.length]).join('');
-}
-const contestantId=randomToken(24);
-function roomCode(value){return String(value||'').trim().toUpperCase();}
-function validRoomCode(code){return /^[A-HJ-NP-Z2-9]{8}$/.test(code);}
+
+// Server-backed rooms. The room code grants read access; each participant
+// receives a separate private session token to update only their own score.
+const RESULTS_API='https://psalms-competition-results.nexahub-5329.chatgpt.site';
+const ROOM_MODES=['all','الغروب','النوم'];
+const ROOM_SESSION='psalms-results-session-v3';
+let room=null;
+function roomCode(value){return String(value||'').replace(/[\s-]/g,'').toUpperCase();}
+function validRoomCode(code){return /^[A-HJ-NP-Z2-9]{10}$/.test(code);}
 function labelMode(m){return m==='all'?'الصلاتان معًا':'صلاة '+m;}
 function maxForMode(m){return PSALMS.filter(p=>m==='all'||p.prayer===m).length*10;}
 function setRoomStatus(message,error=false){$('roomStatus').textContent=message;$('roomStatus').dataset.error=String(error);}
-function loadPeer(){
- if(typeof window.Peer==='function')return Promise.resolve(window.Peer);
- if(peerLoader)return peerLoader;
- peerLoader=new Promise((resolve,reject)=>{
-  const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';script.async=true;
-  let done=false;
-  const timer=setTimeout(()=>complete(false),12000);
-  function complete(ok){if(done)return;done=true;clearTimeout(timer);if(ok&&typeof window.Peer==='function')resolve(window.Peer);else{script.remove();peerLoader=null;reject(new Error('تعذّر تحميل خدمة الاتصال.'));}}
-  script.onload=()=>complete(true);script.onerror=()=>complete(false);
-  document.head.append(script);
- });
- return peerLoader;
-}
-function makeRoom(role,code,roomMode){
- return {role,code,mode:roomMode,state:'connecting',message:'جاري الاتصال بالغرفة…',error:false,peer:null,hostConn:null,connections:new Map(),members:new Map(),board:[],record:null,timeout:null,attempt:0};
-}
-function modeLock(){selectMode(room?.mode||mode);}
-function setConnectionState(r,state,message,error=false){
- if(room!==r)return;
- r.state=state;r.message=message;r.error=error;syncRoom();
-}
-function syncRoom(){
- const active=!!room;
- $('roomSetup').hidden=active;
- $('roomConnected').hidden=!active;
- $('gameRoom').hidden=$('resultRoom').hidden=!active;
- $('startBtn').disabled=active&&room.state!=='connected';
- $('createRoom').disabled=false;$('joinRoom').disabled=false;
- modeLock();
- if(!active){setRoomStatus('');return;}
- $('roomCode').textContent=room.code;
- $('roomMode').textContent=(room.mode?'الصلاة: '+labelMode(room.mode)+' · ':'')+(room.role==='host'?'أنت المنظّم. أبقِ هذه الصفحة مفتوحة طوال المسابقة.':'يمكنك بدء الجولة بعد الاتصال. يجب أن تبقى صفحة المنظّم مفتوحة.');
- $('copyRoom').disabled=room.state!=='connected';
- $('reconnectRoom').hidden=$('resultReconnect').hidden=room.state!=='disconnected';
- setRoomStatus(room.message,room.error);
- $('resultRoomNote').textContent='الغرفة '+room.code+' · '+room.message;
- $('dialogRoomNote').textContent='الغرفة '+room.code+' · '+room.message;
- renderBoards();
-}
 function requireName(){
  const input=$('playerName'),name=input.value.trim();
  if(!name){$('playerError').textContent='من فضلك اكتب اسم المتسابق أولًا.';input.focus();return '';}
  return name.slice(0,40);
 }
-function cleanRecord(value,m){
- if(!value||typeof value.name!=='string')return null;
- const name=value.name.trim().slice(0,40);
- const state=value.state;
- if(!name||!['ready','playing','finished','abandoned'].includes(state))return null;
- const max=maxForMode(m),n=Number(value.score);
- if(state==='finished'&&(!Number.isInteger(n)||n<0||n>max))return null;
- return {name,state,score:state==='finished'?n:null};
+class ResultsError extends Error{constructor(code,status){super(code);this.code=code;this.status=status;}}
+function errorText(err){
+ switch(err?.code){
+  case 'room_not_found':return 'الغرفة غير موجودة أو انتهت مدة حفظها. تأكد من الرمز.';
+  case 'room_full':return 'الغرفة ممتلئة (٥٠٠ مشاركة).';
+  case 'invalid_name':return 'اكتب اسمًا صحيحًا لا يزيد عن ٤٠ حرفًا.';
+  case 'unauthorized':return 'تعذّر استعادة صلاحية المشاركة. يمكنك عرض النتائج أو الانضمام باسمك من جديد.';
+  case 'invalid_answers':return 'تعذّر تسجيل الإجابات على السيرفر. نتيجتك المحلية لا تزال معروضة.';
+  default:return 'تعذّر الاتصال بخدمة النتائج. تحقق من الإنترنت وأعد المحاولة.';
+ }
 }
-function wireSend(conn,msg){try{if(conn?.open){conn.send(msg);return true;}}catch{}return false;}
-function closePeer(r){
- clearTimeout(r.timeout);r.attempt++;
- const peer=r.peer;r.peer=null;r.hostConn=null;
- r.connections.clear();
- try{peer?.destroy();}catch{}
+async function api(path,{method='GET',data,session,keepalive=false}={}){
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const headers={Accept:'application/json'};
+  if(data!==undefined)headers['Content-Type']='application/json';
+  if(session)headers.Authorization='Bearer '+session.id+'.'+session.token;
+  const response=await fetch(RESULTS_API+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),cache:'no-store',signal:controller.signal,keepalive});
+  const payload=await response.json().catch(()=>null);
+  if(!response.ok||!payload)throw new ResultsError(payload?.error||'network_error',response.status);
+  return payload;
+ }finally{clearTimeout(timeout);}
 }
-function failRoom(r,attempt,message){
- if(room!==r||r.attempt!==attempt)return;
- closePeer(r);setConnectionState(r,'disconnected',message,true);
+function pathFor(r,suffix=''){return '/api/rooms/'+encodeURIComponent(r.code)+suffix;}
+function newRoom(kind,code='',m=null){
+ return {kind,code,mode:m,state:'connecting',session:null,board:[],expiresAt:0,name:'',pending:null,sending:false,lastSaved:null,fatal:false,error:'',timer:null,polling:false,seq:0,appliedSeq:0};
 }
-function rowsFor(r){
- return [...r.members.entries()].map(([id,value])=>({id,...value}));
+function remember(r){
+ if(!r.session||!r.code)return;
+ try{sessionStorage.setItem(ROOM_SESSION,JSON.stringify({code:r.code,mode:r.mode,session:r.session,name:r.name,pending:r.pending,lastSaved:r.lastSaved,expiresAt:r.expiresAt}));}catch{}
 }
-function broadcast(r){
- if(room!==r||r.role!=='host')return;
- r.board=rowsFor(r);
- const data={type:'snapshot',mode:r.mode,rows:r.board};
- for(const conn of r.connections.values())wireSend(conn,data);
+function forget(){try{sessionStorage.removeItem(ROOM_SESSION);}catch{}}
+function setUrl(code){
+ try{const url=new URL(location.href);if(code)url.searchParams.set('room',code);else url.searchParams.delete('room');history.replaceState(null,'',url.href);}catch{}
+}
+function messageFor(r){
+ if(r.state==='connecting')return 'جاري الاتصال بخدمة النتائج…';
+ if(r.fatal)return r.error;
+ if(r.state==='disconnected'){
+  return (r.pending?.state==='finished'?'درجتك لم تُحفظ بعد. ':'')+(r.error||'الاتصال متوقف مؤقتًا.')+' ستتم إعادة المحاولة تلقائيًا.';
+ }
+ if(r.pending||r.sending)return r.pending?.state==='finished'?'جاري حفظ نتيجتك…':'جاري تحديث مشاركتك…';
+ if(r.lastSaved==='finished')return 'تم حفظ نتيجتك بنجاح. ترتيب المتسابقين يتحدّث تلقائيًا.';
+ return 'متصل — النتائج تُحفظ إلكترونيًا وتُحدّث تلقائيًا.';
+}
+function syncRoom(){
+ const r=room,active=!!r;
+ $('roomSetup').hidden=active;
+ $('roomConnected').hidden=!active;
+ $('gameRoom').hidden=$('resultRoom').hidden=!active;
+ $('startBtn').disabled=active&&(r.state!=='connected'||!r.session);
+ selectMode(r?.mode||mode);
+ if(!active){setRoomStatus('');return;}
+ $('roomCode').textContent=r.code||'…';
+ const role=r.session?.role==='host'?'أنت المنظّم.':r.session?'أنت متسابق.':'أنت تشاهد النتائج فقط.';
+ $('roomMode').textContent=(r.mode?'الصلاة: '+labelMode(r.mode)+' · ':'')+role+' النتائج محفوظة لمدة ٣٠ يومًا من إنشاء الغرفة، حتى لو أُغلقت صفحة المنظّم.';
+ $('copyRoom').disabled=!r.code||r.state==='connecting';
+ $('joinAsPlayer').hidden=!!r.session||r.state!=='connected';
+ $('reconnectRoom').hidden=$('resultReconnect').hidden=r.state!=='disconnected'||r.fatal;
+ const message=messageFor(r),error=r.state==='disconnected'||r.fatal;
+ setRoomStatus(message,error);
+ $('resultRoomNote').textContent='الغرفة '+r.code+' · '+message;
+ $('dialogRoomNote').textContent='الغرفة '+r.code+' · '+message;
  renderBoards();
 }
 function renderBoards(){
@@ -597,158 +591,157 @@ function renderBoards(){
  });
  for(const id of ['homeBoard','resultBoard','dialogBoard']){
   const box=$(id);box.replaceChildren();
-  if(!rows.length){box.append(el('p','board-note','لم يسجّل أي متسابق حتى الآن.'));continue;}
+  if(!rows.length){box.append(el('p','board-note','لم يسجّل أي متسابق بعد.'));continue;}
   const table=el('table'),head=el('thead'),tr=el('tr');
   for(const name of ['المركز','المتسابق','النتيجة']){const h=el('th','',name);h.scope='col';tr.append(h);}
   head.append(tr);table.append(head);
-  const body=el('tbody');
-  let previous=null,rank=0;
+  const body=el('tbody');let previous=null,rank=0;
   rows.forEach((row,index)=>{
-   const line=el('tr'),finished=row.state==='finished';
-   if(row.id===contestantId)line.classList.add('is-me');
+   const line=el('tr'),finished=row.state==='finished',isMe=row.id===r.session?.id;
+   if(isMe)line.classList.add('is-me');
    if(finished&&row.score!==previous){rank=index+1;previous=row.score;}
-   const who=el('td','board-name',(row.name||'متسابق')+(row.id===contestantId?' (أنت)':''));
-   const label={ready:'مستعد',playing:'يلعب الآن',finished:'أنهى الجولة',abandoned:'لم يكمل الجولة'}[row.state];
-   who.append(el('small','',label+(row.online===false?' · غير متصل':'')));
-   const result=finished?num(row.score)+' / '+num(max):'—';
-   line.append(el('td','',finished?num(rank):'—'),who,el('td',finished?'board-finished':'',result));body.append(line);
+   const who=el('td','board-name',row.name+(isMe?' (أنت)':''));
+   const label={ready:'مستعد',playing:'بدأ الجولة',finished:'أنهى الجولة',abandoned:'لم يكمل الجولة'}[row.state];
+   who.append(el('small','',label));
+   line.append(el('td','',finished?num(rank):'—'),who,el('td',finished?'board-finished':'',finished?num(row.score)+' / '+num(max):'—'));body.append(line);
   });
   table.append(body);box.append(table);
  }
 }
-function publishLocalRecord(state){
- const r=room;if(!r)return;
- const name=(state==='ready'?$('playerName').value:playerName||$('playerName').value).trim().slice(0,40);if(!name)return;
- r.record={name,state,score:state==='finished'?score:null};
- if(r.role==='host'){
-  r.members.set(contestantId,{...r.record,online:true});broadcast(r);
- }else if(r.state==='connected'){
-  wireSend(r.hostConn,{type:'record',record:r.record});
- }
-}
-function acceptGuest(r,conn,attempt){
- let id=null;
- function current(){return room===r&&r.attempt===attempt;}
- conn.on('data',data=>{
-  if(!current()||!data||typeof data!=='object')return;
-  if(data.type==='hello'&&!id){
-   if(typeof data.id!=='string'||!(/^[A-HJ-NP-Z2-9]{24}$/).test(data.id)||data.id===contestantId){conn.close();return;}
-   const record=cleanRecord(data.record,r.mode);
-   if(!record){conn.close();return;}
-   id=data.id;
-   const old=r.connections.get(id);
-   r.connections.set(id,conn);
-   if(old&&old!==conn)try{old.close();}catch{}
-   r.members.set(id,{...record,online:true});
-   broadcast(r);
-  }else if(data.type==='record'&&id&&r.connections.get(id)===conn){
-   const record=cleanRecord(data.record,r.mode);
-   if(record){r.members.set(id,{...record,online:true});broadcast(r);}
-  }
+function acceptSnapshot(r,payload,seq){
+ if(room!==r||seq<r.appliedSeq)return;
+ if(!validRoomCode(payload?.code)||!ROOM_MODES.includes(payload?.mode)||!Array.isArray(payload?.rows))throw new ResultsError('network_error',0);
+ r.appliedSeq=seq;r.code=payload.code;r.mode=payload.mode;r.expiresAt=Number(payload.expiresAt)||0;
+ const max=maxForMode(r.mode);
+ r.board=payload.rows.slice(0,500).flatMap(row=>{
+  if(typeof row?.id!=='string'||typeof row.name!=='string'||!row.name.trim()||!['ready','playing','finished','abandoned'].includes(row.state))return [];
+  if(row.state==='finished'&&(!Number.isInteger(row.score)||row.score<0||row.score>max))return [];
+  return [{id:row.id,name:row.name.slice(0,40),state:row.state,score:row.state==='finished'?row.score:null}];
  });
- function lost(){
-  if(!current()||!id||r.connections.get(id)!==conn)return;
-  r.connections.delete(id);
-  const item=r.members.get(id);
-  if(item)r.members.set(id,{...item,online:false});
-  broadcast(r);
- }
- conn.on('close',lost);conn.on('error',lost);
 }
-function receiveSnapshot(r,data,conn,attempt){
- if(room!==r||r.attempt!==attempt||r.hostConn!==conn||!data||data.type!=='snapshot'||!ROOM_MODES.includes(data.mode)||!Array.isArray(data.rows))return;
- // A snapshot from our room host contains only score metadata (no answers).
- r.mode=data.mode;
- r.board=data.rows.slice(0,500).flatMap(row=>{
-  if(typeof row?.id!=='string')return [];
-  const rec=cleanRecord(row,r.mode);
-  return rec?[{id:row.id,...rec,online:row.online!==false}]:[];
- });
- clearTimeout(r.timeout);
- setConnectionState(r,'connected','متصل بالغرفة — النتائج تتحدّث تلقائيًا.');
+function validSession(s){return s&&/^[0-9a-f]{32}$/.test(s.id||'')&&/^[0-9a-f]{64}$/.test(s.token||'')&&['host','guest'].includes(s.role);}
+function schedulePoll(r,delay){
+ clearTimeout(r.timer);
+ if(room===r&&!r.fatal)r.timer=setTimeout(()=>pollRoom(r),delay??(document.hidden?15000:3500));
 }
-async function connectRoom(r){
+function connectionFailed(r,error){
  if(room!==r)return;
- closePeer(r);
- if(r.role==='host'){
-  for(const [id,item] of r.members)r.members.set(id,{...item,online:id===contestantId});
-  r.board=rowsFor(r);
- }
- const attempt=r.attempt;
- setConnectionState(r,'connecting','جاري الاتصال…');
+ r.state='disconnected';r.error=errorText(error);
+ if(['room_not_found','unauthorized','invalid_answers','invalid_name'].includes(error?.code))r.fatal=true;
+ syncRoom();
+}
+async function pollRoom(r){
+ if(room!==r||r.fatal||r.polling||!r.code)return;
+ if(r.sending){schedulePoll(r,1000);return;}
+ r.polling=true;clearTimeout(r.timer);
+ const seq=++r.seq;
  try{
-  const Peer=await loadPeer();
-  if(room!==r||r.attempt!==attempt)return;
-  const peer=r.role==='host'?new Peer(ROOM_PREFIX+r.code,{debug:0}):new Peer({debug:0});
-  r.peer=peer;
-  r.timeout=setTimeout(()=>failRoom(r,attempt,'تعذّر الاتصال. تأكد أن المنظّم فتح الغرفة وأن الإنترنت يعمل، ثم أعد المحاولة.'),22000);
-  const current=()=>room===r&&r.attempt===attempt;
-  peer.on('error',err=>{
-   if(!current())return;
-   if(r.state==='connected'&&err?.type!=='unavailable-id'){
-    if(r.role==='host'&&peer.disconnected&&!peer.destroyed){try{peer.reconnect();}catch{}}
-    return;
-   }
-   failRoom(r,attempt,err?.type==='peer-unavailable'?'لم نجد الغرفة. تأكد من الرمز وأن صفحة المنظّم مفتوحة.':err?.type==='unavailable-id'?'رمز الغرفة مستخدم. غادر الغرفة وأنشئ غرفة جديدة.':'تعذّر الاتصال. أعد المحاولة أو العب بشكل فردي.');
-  });
-  peer.on('disconnected',()=>{if(current()&&!peer.destroyed)try{peer.reconnect();}catch{}});
-  if(r.role==='host'){
-   peer.on('connection',conn=>{if(current())acceptGuest(r,conn,attempt);else conn.close();});
-   peer.on('open',()=>{
-    if(!current())return;
-    clearTimeout(r.timeout);
-    setConnectionState(r,'connected','الغرفة مفتوحة. شارك الرابط مع المتسابقين.');
-    broadcast(r);
-   });
-  }else{
-   peer.on('open',()=>{
-    if(!current()||r.hostConn)return;
-    const conn=peer.connect(ROOM_PREFIX+r.code,{reliable:true,serialization:'json'});
-    r.hostConn=conn;
-    conn.on('data',data=>receiveSnapshot(r,data,conn,attempt));
-    conn.on('open',()=>{if(current())wireSend(conn,{type:'hello',id:contestantId,record:r.record});});
-    const lost=()=>{if(current())failRoom(r,attempt,'انقطع الاتصال بالمنظّم. أعد الاتصال لإرسال نتيجتك أو تحديث لوحة النتائج.');};
-    conn.on('close',lost);conn.on('error',lost);
-   });
+  const data=await api(pathFor(r));
+  if(room!==r)return;
+  acceptSnapshot(r,data,seq);r.state='connected';r.error='';remember(r);syncRoom();
+  if(r.pending)flushRecord(r);
+ }catch(err){connectionFailed(r,err);}
+ finally{r.polling=false;schedulePoll(r);}
+}
+async function enterRoom(r,kind,name=''){
+ room=r;r.name=name;syncRoom();
+ const seq=++r.seq;
+ try{
+  const data=kind==='host'?await api('/api/rooms',{method:'POST',data:{mode:r.mode,name:name||null}}):
+   kind==='guest'?await api(pathFor(r,'/join'),{method:'POST',data:{name}}):await api(pathFor(r));
+  if(room!==r)return;
+  if(kind!=='viewer'){
+   if(!validSession(data.session))throw new ResultsError('network_error',0);
+   r.session=data.session;
   }
- }catch{
-  failRoom(r,attempt,'تعذّر تحميل خدمة الاتصال. تحقق من الإنترنت ثم أعد المحاولة.');
+  acceptSnapshot(r,data,seq);r.state='connected';setUrl(r.code);remember(r);syncRoom();schedulePoll(r);
+ }catch(err){
+  if(room!==r)return;
+  clearTimeout(r.timer);room=null;syncRoom();setRoomStatus(errorText(err),true);
  }
 }
-$('createRoom').onclick=()=>{
+function createRoom(){
  if(room)return;
- const r=makeRoom('host',randomToken(8),mode);
- room=r;
  const name=$('playerName').value.trim().slice(0,40);
- if(name){r.record={name,state:'ready',score:null};r.members.set(contestantId,{...r.record,online:true});}
- connectRoom(r);
-};
-function joinRoom(){
- if(room)return;
- const code=roomCode($('roomInput').value);
- if(!validRoomCode(code)){setRoomStatus('اكتب رمز الغرفة المكوّن من ٨ حروف وأرقام.',true);$('roomInput').focus();return;}
- const name=requireName();if(!name)return;
- const r=makeRoom('guest',code,null);r.record={name,state:'ready',score:null};room=r;
- connectRoom(r);
+ enterRoom(newRoom('host','',mode),'host',name);
 }
-$('joinRoom').onclick=joinRoom;
-$('roomInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom();}});
-$('reconnectRoom').onclick=$('resultReconnect').onclick=()=>{if(room&&room.state==='disconnected')connectRoom(room);};
+function inputCode(){
+ const code=roomCode($('roomInput').value);
+ if(!validRoomCode(code)){setRoomStatus('اكتب رمز الغرفة المكوّن من ١٠ حروف وأرقام.',true);$('roomInput').focus();return '';}
+ return code;
+}
+function joinRoom(watchOnly=false){
+ if(room)return;
+ const code=inputCode();if(!code)return;
+ const name=watchOnly?'':requireName();if(!watchOnly&&!name)return;
+ enterRoom(newRoom(watchOnly?'viewer':'guest',code),watchOnly?'viewer':'guest',name);
+}
+async function joinAsPlayer(){
+ const r=room;if(!r||r.session||r.state!=='connected')return;
+ const name=requireName();if(!name)return;
+ clearTimeout(r.timer);r.state='connecting';syncRoom();
+ try{
+  const data=await api(pathFor(r,'/join'),{method:'POST',data:{name}});
+  if(room!==r)return;
+  if(!validSession(data.session))throw new ResultsError('network_error',0);
+  r.session=data.session;r.kind='guest';r.name=name;acceptSnapshot(r,data,++r.seq);r.state='connected';remember(r);syncRoom();schedulePoll(r);
+ }catch(err){if(room===r){r.state='connected';syncRoom();setRoomStatus(errorText(err),true);schedulePoll(r);}}
+}
+function publishLocalRecord(state){
+ const r=room;if(!r?.session)return;
+ const name=(state==='ready'?$('playerName').value:playerName||$('playerName').value).trim().slice(0,40);
+ if(!name)return;
+ r.name=name;r.pending={name,state};
+ if(state==='finished')r.pending.answers=responses.map(x=>({ag:x.q.ag,selected:[...x.selected],skipped:x.skipped}));
+ remember(r);syncRoom();flushRecord(r);
+}
+async function flushRecord(r){
+ if(room!==r||!r.session||!r.pending||r.sending||r.fatal)return;
+ const pending=r.pending,seq=++r.seq;r.sending=true;syncRoom();
+ let success=false;
+ try{
+  const data=await api(pathFor(r,'/record'),{method:'POST',data:pending,session:r.session,keepalive:true});
+  if(room!==r)return;
+  acceptSnapshot(r,data,seq);
+  if(r.pending===pending)r.pending=null;
+  r.lastSaved=pending.state;r.state='connected';r.error='';success=true;
+ }catch(err){connectionFailed(r,err);}
+ finally{
+  r.sending=false;
+  if(room===r){remember(r);syncRoom();if(success&&r.pending)flushRecord(r);else schedulePoll(r);}
+ }
+}
+$('createRoom').onclick=createRoom;
+$('joinRoom').onclick=()=>joinRoom(false);
+$('watchRoom').onclick=()=>joinRoom(true);
+$('joinAsPlayer').onclick=joinAsPlayer;
+$('roomInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom(false);}});
+$('reconnectRoom').onclick=$('resultReconnect').onclick=()=>{if(room&&!room.fatal){if(room.pending)flushRecord(room);else pollRoom(room);}};
 $('leaveRoom').onclick=()=>{
  if(!room)return;
- if(!confirm(room.role==='host'?'مغادرة المنظّم ستغلق الغرفة وتفقد لوحة النتائج لدى المنظّم. هل تريد المتابعة؟':'هل تريد مغادرة الغرفة؟'))return;
- const r=room;room=null;closePeer(r);
- const url=new URL(location.href);url.searchParams.delete('room');history.replaceState(null,'',url.href);
+ if(room.pending&&!confirm('هناك تحديث لم يُحفظ بعد. مغادرة الغرفة قد تفقده. هل تريد المتابعة؟'))return;
+ const r=room;room=null;clearTimeout(r.timer);forget();setUrl('');
  $('roomInput').value='';syncRoom();
 };
 $('copyRoom').onclick=async()=>{
- if(!room||room.state!=='connected')return;
+ if(!room?.code)return;
  const url=new URL(location.href);url.searchParams.set('room',room.code);
  try{await navigator.clipboard.writeText(url.href);setRoomStatus('تم نسخ رابط الدعوة.');}
  catch{prompt('انسخ رابط الدعوة:',url.href);}
 };
+document.addEventListener('visibilitychange',()=>{if(room&&!document.hidden){if(room.pending)flushRecord(room);else pollRoom(room);}});
+window.addEventListener('online',()=>{if(room){if(room.pending)flushRecord(room);else pollRoom(room);}});
 const invitation=roomCode(new URLSearchParams(location.search).get('room'));
-if(validRoomCode(invitation)){$('roomInput').value=invitation;setRoomStatus('دعوة إلى الغرفة '+invitation+' — اكتب اسمك واضغط انضمام.');}
+if(validRoomCode(invitation)){
+ $('roomInput').value=invitation;
+ let saved=null;try{saved=JSON.parse(sessionStorage.getItem(ROOM_SESSION)||'null');}catch{}
+ if(saved?.code===invitation&&validSession(saved.session)&&ROOM_MODES.includes(saved.mode)){
+  const r=newRoom(saved.session.role,invitation,saved.mode);
+  r.session=saved.session;r.name=typeof saved.name==='string'?saved.name:'';
+  r.pending=saved.pending||null;r.lastSaved=saved.lastSaved||null;r.expiresAt=saved.expiresAt||0;
+  $('playerName').value=r.name;room=r;syncRoom();pollRoom(r);
+ }else setRoomStatus('دعوة إلى الغرفة '+invitation+' — انضم باسمك أو اختر عرض النتائج فقط.');
+}
 
 </script>
 </body></html>
